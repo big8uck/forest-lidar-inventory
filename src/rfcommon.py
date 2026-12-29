@@ -55,14 +55,15 @@ def features(p: Path) -> np.ndarray:
     return np.load(feature_path(p), mmap_mode="r")
 
 
-def balanced_sample(target: str, scheme: str, per_class: int) -> tuple[np.ndarray, np.ndarray]:
+def balanced_sample(target: str, scheme: str, per_class: int, without: str = "") -> tuple[np.ndarray, np.ndarray]:
     """per_class TRAINING voxels per class (validation and buffer excluded).
 
     scheme 'natural': random over all collections, so NIBIO dominates.
     scheme 'by_collection': the same number from each collection where possible; a shortage
     in one collection is filled from the others.
+    without: leave one collection out completely (Step 5).
     """
-    cache = SAMPLE_PATH / f"{target}_{scheme}_{per_class}.npz"
+    cache = SAMPLE_PATH / f"{target}_{scheme}_{per_class}{'_without_' + without if without else ''}.npz"
     if cache.exists():
         with np.load(cache) as d:
             return d["X"], d["y"]
@@ -70,7 +71,7 @@ def balanced_sample(target: str, scheme: str, per_class: int) -> tuple[np.ndarra
     ys = []
     for p in fs:
         r = rows_of(p)
-        ys.append(np.where(r["val"] | r["buffer"], IGNORE, r[target]))
+        ys.append(np.where(r["val"] | r["buffer"] | (collection(p) == without), IGNORE, r[target]))
     fid = np.repeat(np.arange(len(fs)), [len(y) for y in ys])
     row = np.concatenate([np.arange(len(y)) for y in ys])
     y = np.concatenate(ys)

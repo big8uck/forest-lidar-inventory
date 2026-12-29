@@ -47,10 +47,11 @@ def groups(key, n) -> list[np.ndarray]:
     return [o[c[i]:c[i + 1]] for i in range(n)]
 
 
-def measure(name: str) -> list[dict]:
-    d, raw = load(name), load_raw(name)
+def measure(name: str, d: dict | None = None, seg: np.ndarray | None = None) -> list[dict]:
+    """d and seg: other predicted classes and trees than the saved ones (Step 5)."""
+    d, raw = d or load(name), load_raw(name)
     t, ids, _, _ = truth(name, d["label"], d["tree"], d["h"])
-    seg = np.load(TREE_DIR / f"{name}.A2.npy")
+    seg = np.load(TREE_DIR / f"{name}.A2.npy") if seg is None else seg
     s = score(t, seg)
     f = field(name)
     xyz, h = raw["xyz"], raw["h"]
