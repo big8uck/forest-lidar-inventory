@@ -27,8 +27,8 @@ from split import SPLIT_PATH
 RAW_DIR = PROCESSED_DIR / "raw"
 
 
-def extract(rel: str, col: dict) -> dict:
-    las, idx, xyz, _ = read_clean(rel, col)
+def extract(rel: str, col: dict, allow_test: bool = False) -> dict:
+    las, idx, xyz, _ = read_clean(rel, col, allow_test)
     cls = np.asarray(las.classification).astype(np.uint8)[idx]
     tree = np.asarray(las["treeID"]).astype(np.int32)[idx]
     del las

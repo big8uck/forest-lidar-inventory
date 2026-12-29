@@ -1,0 +1,191 @@
+{
+ "NIBIO/plot_1_annotated.las": {
+  "test_points": 5000698,
+  "train_points_within_3m_box": 1347127,
+  "shared_tree_ids": [],
+  "identical_to_validation": 0,
+  "scored_points": 2904501,
+  "scored_identical": 0,
+  "identical": 0,
+  "overlap_area_m2": 5.5,
+  "test_area_m2": 621.5,
+  "within": {
+   "0.05": 0.0,
+   "1.0": 0.02513829069461903,
+   "2.0": 0.06203254025738007
+  },
+  "min_xy_distance": 0.09219544457292517
+ },
+ "NIBIO/plot_17_annotated.las": {
+  "test_points": 6890118,
+  "train_points_within_3m_box": 0,
+  "shared_tree_ids": [],
+  "identical_to_validation": 0,
+  "scored_points": 3443707,
+  "scored_identical": 0,
+  "identical": 0,
+  "min_xy_distance": null,
+  "within": {
+   "0.05": 0.0,
+   "1.0": 0.0,
+   "2.0": 0.0
+  },
+  "overlap_area_m2": 0.0,
+  "test_area_m2": null
+ },
+ "NIBIO/plot_18_annotated.las": {
+  "test_points": 6915118,
+  "train_points_within_3m_box": 1169855,
+  "shared_tree_ids": [],
+  "identical_to_validation": 0,
+  "scored_points": 3226601,
+  "scored_identical": 0,
+  "identical": 0,
+  "overlap_area_m2": 2.3125,
+  "test_area_m2": 622.125,
+  "within": {
+   "0.05": 0.0,
+   "1.0": 0.01606783861099695,
+   "2.0": 0.04040523965028507
+  },
+  "min_xy_distance": 0.09433981132050283
+ },
+ "NIBIO/plot_22_annotated.las": {
+  "test_points": 6366607,
+  "train_points_within_3m_box": 0,
+  "shared_tree_ids": [],
+  "identical_to_validation": 0,
+  "scored_points": 3253711,
+  "scored_identical": 0,
+  "identical": 0,
+  "min_xy_distance": null,
+  "within": {
+   "0.05": 0.0,
+   "1.0": 0.0,
+   "2.0": 0.0
+  },
+  "overlap_area_m2": 0.0,
+  "test_area_m2": null
+ },
+ "NIBIO/plot_23_annotated.las": {
+  "test_points": 6163377,
+  "train_points_within_3m_box": 30505,
+  "shared_tree_ids": [],
+  "identical_to_validation": 0,
+  "scored_points": 3239361,
+  "scored_identical": 0,
+  "identical": 0,
+  "overlap_area_m2": 0.0,
+  "test_area_m2": 621.0625,
+  "within": {
+   "0.05": 0.0,
+   "1.0": 0.0,
+   "2.0": 0.0
+  },
+  "min_xy_distance": 8.32043869035758
+ },
+ "NIBIO/plot_5_annotated.las": {
+  "test_points": 5223631,
+  "train_points_within_3m_box": 1274413,
+  "shared_tree_ids": [],
+  "identical_to_validation": 0,
+  "scored_points": 2934190,
+  "scored_identical": 0,
+  "identical": 0,
+  "overlap_area_m2": 5.0625,
+  "test_area_m2": 621.75,
+  "within": {
+   "0.05": 0.0,
+   "1.0": 0.036103239298487966,
+   "2.0": 0.09024297466647242
+  },
+  "min_xy_distance": 0.09433981132056497
+ },
+ "CULS/plot_2_annotated.las": {
+  "test_points": 3946098,
+  "train_points_within_3m_box": 0,
+  "shared_tree_ids": [],
+  "identical_to_validation": 0,
+  "scored_points": 2580086,
+  "scored_identical": 0,
+  "identical": 0,
+  "min_xy_distance": null,
+  "within": {
+   "0.05": 0.0,
+   "1.0": 0.0,
+   "2.0": 0.0
+  },
+  "overlap_area_m2": 0.0,
+  "test_area_m2": null
+ },
+ "TUWIEN/test.las": {
+  "test_points": 2280049,
+  "train_points_within_3m_box": 0,
+  "shared_tree_ids": [],
+  "identical_to_validation": 499963,
+  "scored_points": 1594079,
+  "scored_identical": 0,
+  "identical": 0,
+  "min_xy_distance": null,
+  "within": {
+   "0.05": 0.0,
+   "1.0": 0.0,
+   "2.0": 0.0
+  },
+  "overlap_area_m2": 0.0,
+  "test_area_m2": null
+ },
+ "RMIT/test.las": {
+  "test_points": 357435,
+  "train_points_within_3m_box": 239836,
+  "shared_tree_ids": [
+   2
+  ],
+  "identical_to_validation": 0,
+  "scored_points": 332595,
+  "scored_identical": 143394,
+  "identical": 148950,
+  "overlap_area_m2": 282.75,
+  "test_area_m2": 725.625,
+  "within": {
+   "0.05": 0.41698210863513646,
+   "1.0": 0.46698280806300446,
+   "2.0": 0.5220193881405011
+  },
+  "min_xy_distance": 0.0
+ },
+ "SCION/plot_31_annotated.las": {
+  "test_points": 2977537,
+  "train_points_within_3m_box": 0,
+  "shared_tree_ids": [],
+  "identical_to_validation": 0,
+  "scored_points": 2330550,
+  "scored_identical": 0,
+  "identical": 0,
+  "min_xy_distance": null,
+  "within": {
+   "0.05": 0.0,
+   "1.0": 0.0,
+   "2.0": 0.0
+  },
+  "overlap_area_m2": 0.0,
+  "test_area_m2": null
+ },
+ "SCION/plot_61_annotated.las": {
+  "test_points": 3589254,
+  "train_points_within_3m_box": 0,
+  "shared_tree_ids": [],
+  "identical_to_validation": 0,
+  "scored_points": 2379936,
+  "scored_identical": 0,
+  "identical": 0,
+  "min_xy_distance": null,
+  "within": {
+   "0.05": 0.0,
+   "1.0": 0.0,
+   "2.0": 0.0
+  },
+  "overlap_area_m2": 0.0,
+  "test_area_m2": null
+ }
+}

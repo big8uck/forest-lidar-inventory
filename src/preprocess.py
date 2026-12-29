@@ -32,9 +32,9 @@ def out_path(rel: str):
     return PROCESSED_DIR / (rel.removesuffix(".las").replace("_annotated", "").replace("/", "__") + ".npz")
 
 
-def read_clean(rel: str, col: dict):
-    """Points of one dev file: outside the test circles, duplicates removed."""
-    las = load_points(find_data_dir(), rel)
+def read_clean(rel: str, col: dict, allow_test: bool = False):
+    """Points of one file: outside the test circles, duplicates removed. Test files only for final_test.py."""
+    las = load_points(find_data_dir(), rel, allow_test)
     x, y, z = (np.asarray(getattr(las, a), dtype=np.float64) for a in "xyz")
     n0 = len(x)
     keep = np.flatnonzero(outside_circles(x, y, col["test_circles"]))
@@ -65,8 +65,8 @@ def intensity_quantiles(rel: str, col: dict) -> dict:
     return {"v": v, "c": c}
 
 
-def preprocess(rel: str, col: dict, cdf: dict) -> dict:
-    las, idx, xyz, info = read_clean(rel, col)
+def preprocess(rel: str, col: dict, cdf: dict, allow_test: bool = False) -> dict:
+    las, idx, xyz, info = read_clean(rel, col, allow_test)
     raw = np.asarray(las.classification).astype(np.int64)[idx]
     tree = np.asarray(las["treeID"]).astype(np.int64)[idx]
     rn = np.asarray(las.return_number).astype(np.float64)[idx]

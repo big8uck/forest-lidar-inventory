@@ -16,7 +16,8 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = PROJECT_ROOT / "results"
-PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+# final_test.py sets this variable, so that test arrays never mix with dev arrays.
+PROCESSED_DIR = PROJECT_ROOT / "data" / os.environ.get("FOREST_PROCESSED", "processed")
 
 COLLECTIONS = {"NIBIO": "Norway", "CULS": "Czech Republic", "TUWIEN": "Austria",
                "RMIT": "Australia", "SCION": "New Zealand"}

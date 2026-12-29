@@ -29,9 +29,9 @@ BLUE, RED = "#257de0", "#ec4647"
 KIND = {"predicted": "predicted", "true_tree": "true tree, predicted stem class", "labelled": "best case (all labels true)"}
 
 
-def frame() -> pd.DataFrame:
+def frame(records: list[dict] | None = None) -> pd.DataFrame:
     rows = []
-    for r in json.loads(MEASURED.read_text()):
+    for r in json.loads(MEASURED.read_text()) if records is None else records:
         row = {"c": r["plot"].split("__")[0], "plot": r["plot"], "id": r["id"], "field": 100 * r["field"], "found": r["predicted"] is not None}
         for k in KIND:
             for q, v in (r[k] or {}).items():
@@ -58,7 +58,7 @@ def parts(D):
     return [*[(c, D[D.c == c]) for c in COLS], (f"**Pooled without {BAD_FIELD}**", D[D.c != BAD_FIELD]), ("**Pooled, all**", D)]
 
 
-def scatter(D) -> None:
+def scatter(D, part="validation", file="dbh_scatter.png") -> None:
     cols = [c for c in COLS if D[(D.c == c)].field.notna().any()]
     fig, ax = plt.subplots(2, len(cols), figsize=(13, 8.2), sharex=True, sharey=True)
     for a, k, name in zip(ax, ("predicted", "labelled"), ("Predicted trees", "Best case: true labels")):
@@ -78,13 +78,13 @@ def scatter(D) -> None:
         a[0].set_ylabel(f"{name}\nDBH from the scan (cm)", color=INK2)
     for b in ax[1]:
         b.set_xlabel("field DBH (cm)", color=INK2)
-    fig.suptitle("DBH from the scan against field DBH, validation trees", x=0.06, ha="left", fontsize=13, color=INK)
+    fig.suptitle(f"DBH from the scan against field DBH, {part} trees", x=0.06, ha="left", fontsize=13, color=INK)
     fig.legend(handles=[Line2D([], [], ls="", marker="o", mfc=BLUE, mec="white", ms=8, label="Median of 2 or more slices"),
                         Line2D([], [], ls="", marker="o", mfc="white", mec=BLUE, ms=7, label="Only one circle for the whole 1.0–1.6 m (weaker)"),
                         Line2D([], [], color=INK2, lw=1, label="1:1 line (perfect)")], ncol=3, frameon=False, loc="lower left",
                bbox_to_anchor=(0.05, 0), labelcolor=INK)
     fig.tight_layout(rect=(0, 0.05, 1, 0.98), h_pad=2.5)
-    fig.savefig(FIG / "dbh_scatter.png", dpi=120)
+    fig.savefig(FIG / file, dpi=120)
 
 
 def sections(D) -> None:

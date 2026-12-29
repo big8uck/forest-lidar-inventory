@@ -82,8 +82,8 @@ def check_model() -> dict:
     return {}
 
 
-def evaluate(name: str, folder: str) -> dict:
-    """Frozen Steps 2-4 for one plot with the given class predictions."""
+def evaluate(name: str, folder: str, final: bool = False) -> dict:
+    """Frozen Steps 2-4 for one plot with the given class predictions. final: only the final Method A setting."""
     d = load(name)
     pred = np.load(DIR / folder / f"{name}.pred.npy")
     p = path_of(name)
@@ -100,14 +100,14 @@ def evaluate(name: str, folder: str) -> dict:
     M = json.loads(TREE_RUNS.read_text())["methods"]["A"]
     t, *_ = truth(name, d["label"], d["tree"], d["h"])
     g, raw = Graph(d["xyz"], pred), load_raw(name)
-    for key, q in (("held_out", M["fold_params"][name]), ("chosen", M["chosen"])):
+    for key, q in (("chosen", M["chosen"]),) if final else (("held_out", M["fold_params"][name]), ("chosen", M["chosen"])):
         rows, ids = seeds(d["xyz"], d["h"], pred, *(q[c] for c in SEED))
         n0 = int(ids.max()) if len(ids) else 0
         if n0:
             rows, ids, _ = split_seeds(d["xyz"], rows, ids, raw, pred)
         seg = g.paths(rows, ids, *(q[c] for c in PATH))
         res[key] = {**short(score(t, seg)), "seeds": [n0, int(ids.max()) if len(ids) else 0]}
-        if key == "held_out":
+        if final or key == "held_out":
             np.save(DIR / folder / f"{name}.seg.npy", seg.astype(np.int32))
             res["measured"] = measure(name, d, seg)
     return res
