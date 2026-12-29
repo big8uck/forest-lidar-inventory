@@ -76,6 +76,9 @@ def predict_all(names: list[str], key: str) -> dict:
         p = path_of(name)
         with np.load(p) as d:
             label = d["label"][d["val"]]
+        saved = DIR / key / f"{name}.pred.npy"
+        if saved.exists() and saved.stat().st_size == len(label) + 128:   # complete file (128 = npy header): resume after an interruption
+            continue
         pred = np.full(len(label), 255, np.uint8)
         pred[label != OUT_POINT] = predict(m["model"], np.asarray(features(p)[np.flatnonzero(rows_of(p)["val"])])[:, cols])
         F = np.load(DIR / f"{name}.outF.npy")
