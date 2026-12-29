@@ -114,7 +114,19 @@ def main() -> None:
              f"{100 * o['identical_to_validation'] / o['test_points']:.1f} %"] for t, o in O.items()]
     h, hv = err(N["predicted.dbh"], N.field), err(has(V[V.c != BAD])["predicted.dbh"], has(V[V.c != BAD]).field)
     best = err(N["labelled.dbh"], N.field)
-    X = {"over": table(["test file", "points", "scored points that are also training points", "points within 1 m of a training point", "points that are also validation points"], over),
+    # Description made after the run (not part of the rules): results per file, large DBH errors, false trees.
+    E = (N["predicted.dbh"] - N.field).dropna()
+    bad = N.loc[E.index[E.abs() > 20]]
+    FT = json.loads((RESULTS_DIR / "final_false_trees.json").read_text())
+    files = []
+    for n, r in F.items():
+        g, q = has(D[D["plot"] == n]), total([r["A"]])
+        e = err(g["predicted.dbh"], g.field)
+        files.append([n.replace("__", " ").replace("_", " "), q["true"], q["tp"], q["false"], FT[n]["one_tree"], FT[n]["no_tree"], q["f1"], f"{e[0]} of {len(g)}", fmt(e[1]), fmt(e[2]),
+                      fmt(float((g["predicted.dbh"] - g.field).abs().median()))])
+    large = [[p.replace("__", " ").replace("_", " "), i, *[fmt(float(v)) for v in (f, a, b)]] for p, i, f, a, b in zip(bad["plot"], bad["id"], bad.field, bad["predicted.dbh"], bad["labelled.dbh"])]
+    X = {"files": table(["test file", "true trees", "found", "false trees", "of these: piece of one true tree", "of these: mostly ground or bushes", "F1", "DBH measured", "bias (cm)", "RMSE (cm)", "median error (cm)"], files),
+         "large": table(["test file", "tree", "field DBH (cm)", "measured (cm)", "with true labels (cm)"], large), "over": table(["test file", "points", "scored points that are also training points", "points within 1 m of a training point", "points that are also validation points"], over),
          "merged": class_table(MERGED, "main"), "unmerged": class_table(UNMERGED, "unmerged"), "A": tree_rows("A"), "B": tree_rows("B"),
          "dbh": dbh("predicted"), "best": dbh("labelled"), "height": shape("height"), "crown": shape("crown"),
          "why": table(["collection", "true trees", "not found", "too few trunk points", "no good circle", "DBH from one circle", "DBH from slices"], why),
@@ -126,6 +138,7 @@ def main() -> None:
     W = {"miou": tm, "miou_off": miou(sum(test["main"].values())), "vmiou": vm, "noint": miou(sum(test["no_intensity"].values())), "vnoint": miou(sum(val["no_intensity"].values())),
          "fa": a["A", True]["f1"], "fa_off": a["A", False]["f1"], "fb": a["B", True]["f1"], "vfa": v["A"]["f1"], "vfb": v["B"]["f1"], "a": a["A", True], "a_off": a["A", False],
          "n": a["A", False]["true"], "nclean": a["A", True]["true"], "hd": h, "hv": hv, "hbest": best, "nf": len(N), "pm": 100 * h[0] / len(N), "rm": F[f"{LEAK}__test"],
+         "med": float(E.abs().median()), "ten": 100 * float((E.abs() <= 0.1 * N.field[E.index]).mean()), "nbad": len(bad), "rest": float(np.sqrt((E[E.abs() <= 20] ** 2).mean())),
          "rmfar": 100 * F[f"{LEAK}__test"]["main"]["far_share"], "rmclean": len(ids), "rmall": len(F[f"{LEAK}__test"]["A"]["match"])}
     scatter(D[D.clean], "test", "final_dbh_scatter.png")
     text = (Path(__file__).parent / "final_test_template.md").read_text()

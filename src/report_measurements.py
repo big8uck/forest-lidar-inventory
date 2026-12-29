@@ -67,9 +67,11 @@ def scatter(D, part="validation", file="dbh_scatter.png") -> None:
             b.plot([0, 90], [0, 90], color=INK2, lw=1)
             for why, face in (("slices", BLUE), ("slab", "white")):
                 g = G[G[f"{k}.why"] == why]
+                for x, v in g.loc[g[f"{k}.dbh"] > 90, ["field", f"{k}.dbh"]].to_numpy():   # outside the axes: arrow with the value
+                    b.annotate(f"{v:.0f} cm", (x, 90), (x + 5, 78), fontsize=8, color=INK, arrowprops={"arrowstyle": "->", "color": BLUE})
                 b.plot(g.field, g[f"{k}.dbh"], "o", ms=6.5, mfc=face, mec=BLUE if face == "white" else "white", mew=1.2 if face == "white" else 0.8)
             n, bias, rmse, _ = err(G[f"{k}.dbh"], G.field)
-            b.set_title(f"{c}: {n} of {len(G)} trees\nbias {bias:+.1f} cm, RMSE {rmse:.1f} cm", loc="left", fontsize=10, color=INK)
+            b.set_title(f"{c}: {n} of {len(G)} trees\n" + (f"bias {bias:+.1f} cm, RMSE {rmse:.1f} cm" if n else "no DBH measured"), loc="left", fontsize=10, color=INK)
             bare(b, "", "")
             b.grid(color="#eeeeee", lw=0.8)
             b.set_axisbelow(True)

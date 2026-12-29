@@ -1,0 +1,68 @@
+{
+ "CULS__plot_2": {
+  "false": 0,
+  "no_tree": 0,
+  "one_tree": 0,
+  "one_tree_also_found": 0
+ },
+ "NIBIO__plot_1": {
+  "false": 11,
+  "no_tree": 0,
+  "one_tree": 9,
+  "one_tree_also_found": 3
+ },
+ "NIBIO__plot_17": {
+  "false": 3,
+  "no_tree": 0,
+  "one_tree": 2,
+  "one_tree_also_found": 0
+ },
+ "NIBIO__plot_18": {
+  "false": 1,
+  "no_tree": 0,
+  "one_tree": 0,
+  "one_tree_also_found": 0
+ },
+ "NIBIO__plot_22": {
+  "false": 4,
+  "no_tree": 0,
+  "one_tree": 4,
+  "one_tree_also_found": 1
+ },
+ "NIBIO__plot_23": {
+  "false": 5,
+  "no_tree": 1,
+  "one_tree": 4,
+  "one_tree_also_found": 3
+ },
+ "NIBIO__plot_5": {
+  "false": 24,
+  "no_tree": 0,
+  "one_tree": 24,
+  "one_tree_also_found": 14
+ },
+ "RMIT__test": {
+  "false": 16,
+  "no_tree": 1,
+  "one_tree": 13,
+  "one_tree_also_found": 3
+ },
+ "SCION__plot_31": {
+  "false": 3,
+  "no_tree": 0,
+  "one_tree": 3,
+  "one_tree_also_found": 0
+ },
+ "SCION__plot_61": {
+  "false": 6,
+  "no_tree": 0,
+  "one_tree": 3,
+  "one_tree_also_found": 0
+ },
+ "TUWIEN__test": {
+  "false": 33,
+  "no_tree": 16,
+  "one_tree": 10,
+  "one_tree_also_found": 2
+ }
+}

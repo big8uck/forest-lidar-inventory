@@ -23,3 +23,6 @@ logs/
 # OS / tools
 .DS_Store
 .ui-loop/
+
+# Local assistant notes (not published)
+CLAUDE.md
