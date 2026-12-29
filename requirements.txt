@@ -7,3 +7,4 @@ joblib==1.6.0
 matplotlib==3.11.2
 laspy[lazrs]==2.7.0
 lazrs==0.8.2
+scikit-image==0.26.0

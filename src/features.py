@@ -97,14 +97,11 @@ def shape_features(cov, valid) -> dict[str, np.ndarray]:
     return res
 
 
-def features_file(path: str) -> dict:
-    p = Path(path)
+def feature_matrix(p: Path, q: np.ndarray) -> tuple[np.ndarray, dict]:
+    """Features of the voxels q (row numbers). All voxels of the file are neighbours."""
     with np.load(p) as d:
         xyz = d["xyz"].astype(np.float64)
-        q = np.flatnonzero(d["label"] != OUT)
         point = {k: d[k][q] for k in ("return_number", "n_returns", "return_ratio", "last_return", "intensity_rank")}
-        # For the check of the ground model only (never a feature): labelled bare terrain.
-        terrain = ((d["label"] == 0) & ~d["is_lowveg"] & ~d["val"])[q]
     query = xyz[q]
     full, ten = cKDTree(xyz), voxel_centroids(xyz, 0.10)
     ten_tree = cKDTree(ten)
@@ -138,8 +135,18 @@ def features_file(path: str) -> dict:
     cols |= point
     F = np.column_stack([cols[k] for k in NAMES]).astype(np.float32)
     assert np.isfinite(F).all()
+    return F, filled
+
+
+def features_file(path: str) -> dict:
+    p = Path(path)
+    with np.load(p) as d:
+        q = np.flatnonzero(d["label"] != OUT)
+        # For the check of the ground model only (never a feature): labelled bare terrain.
+        terrain = ((d["label"] == 0) & ~d["is_lowveg"] & ~d["val"])[q]
+    F, filled = feature_matrix(p, q)
     np.save(feature_path(p), F)
-    h = cols["height_above_ground"][terrain]
+    h = F[terrain, NAMES.index("height_above_ground")]
     g = {} if not terrain.any() else {"terrain_h_p5": np.percentile(h, 5), "terrain_h_median": np.median(h),
                                       "terrain_h_p95": np.percentile(h, 95),
                                       "terrain_within_20cm_pct": 100 * np.mean(np.abs(h) <= 0.2)}
