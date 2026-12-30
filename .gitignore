@@ -1,5 +1,6 @@
 # Raw and processed data (never commit)
 data/
+/kaggle_data/
 /FORinstance_dataset/
 *.las
 *.laz
