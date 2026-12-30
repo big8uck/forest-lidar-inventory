@@ -2,6 +2,7 @@
 
 Finds single trees in drone laser scans of forests and measures them: **trunk diameter (DBH), height and crown width**.
 It uses hand-made geometric features, a Random Forest and a path search. It runs on a laptop with 8 GB of RAM and no GPU.
+A neural network (PTv3) was then tested in place of the Random Forest: [it finds more trees, but does not measure trunks more accurately](#deep-learning-vs-random-forest).
 
 ![Side view of a forest plot: true classes, predicted classes and errors](results/figures/side_view_NIBIO__plot_16.png)
 
@@ -13,6 +14,7 @@ It uses hand-made geometric features, a Random Forest and a path search. It runs
 ## Results on the test plots
 
 The test data is 11 forest plots in five countries. The pipeline was frozen, the rules were committed, and then the test ran **once**.
+This section is about the Random Forest pipeline.
 
 | Question | Answer |
 |---|---|
@@ -40,6 +42,53 @@ The DBH errors are for measured trees only, without the Austrian plot (see below
 | TUWIEN, Austria | Scanned without leaves | 35 | 0.40 | 46 % | 23.6 cm (not a fair test) |
 
 It works well where trees stand apart and trunks have many laser points. It is weak in sparse scans and in leaf-off forest.
+
+## Deep learning vs Random Forest
+
+Point Transformer V3 (PTv3) is a neural network for point clouds. Here it replaces only the point labels (step 2 below).
+Finding and measuring the trees uses the same frozen code. It was chosen on validation data, and its test also ran **once**, with [rules](results/dl_final_test_rules.md) committed first.
+
+**Test (11 plots, leak-free)**
+
+| | Random Forest | PTv3 |
+|---|---:|---:|
+| mIoU | 0.663 | **0.788** |
+| Trunk IoU | 0.429 | **0.606** |
+| Trunk recall / precision at 1.0–1.6 m | 0.97 / 0.86 | 0.98 / **0.92** |
+| Tree F1 | 0.727 | **0.829** |
+| Trees found, false trees | 226 of 298, 98 | **249** of 298, **54** |
+| DBH measured | 78 % | **87 %** |
+| DBH RMSE, bias | 11.1 cm, +3.1 cm | **9.4 cm**, +2.1 cm |
+| DBH median error | 2.3 cm | 2.3 cm |
+| DBH RMSE on the 149 trees that both measure | **6.9 cm** | 9.8 cm |
+
+**Validation (6 plots)**
+
+| | Random Forest | PTv3 |
+|---|---:|---:|
+| mIoU | 0.651 | **0.762** |
+| Trunk IoU | 0.427 | **0.575** |
+| Trunk recall / precision at 1.0–1.6 m | 0.98 / 0.95 | 0.98 / 0.96 |
+| Tree F1 | 0.769 | **0.788** |
+| Trees found, false trees | 108 of 147, 26 | 108 of 147, **19** |
+| DBH measured | 62 % | **67 %** |
+| DBH RMSE, bias | **5.8 cm**, +1.4 cm | 6.2 cm, +1.9 cm |
+| DBH median error | **2.5 cm** | 2.7 cm |
+| DBH RMSE on the 61 trees that both measure | 5.6 cm | 5.5 cm |
+
+DBH rows are without the Austrian plot.
+
+**The bottleneck is the trunk measurement, not the labels.**
+
+- **Better labels gave better tree finding on the test plots** (F1 +0.10), but almost nothing on validation (+0.02).
+- **They did not give a better trunk diameter.** The median error stays at 2.3 cm. Both models give the same DBH, within 1 mm, for 124 of the 149 shared trees.
+- **Why:** the Random Forest already found 97 % of the trunk points at breast height. Even with perfect labels, the same circle method has a median error of 2.4 cm.
+- **One wrong circle decides the RMSE.** PTv3 is worse on the shared trees because one 32 cm trunk was measured as 135 cm. A check for impossible circles is the clear next step (not tested).
+
+**Cost:** PTv3 trained for 8.5 h on a Tesla T4 GPU. The Random Forest trained in 7 minutes on a laptop CPU, after about 1 h for its hand-made features.
+PTv3 labels the 11 test plots in 10 minutes on the same laptop, without a GPU.
+
+Details: [test](results/dl_final_test.md) · [validation](results/dl_comparison.md)
 
 ## A leak in the official test split
 
@@ -70,12 +119,13 @@ Here the difference is small: mIoU 0.663 leak-free against 0.661, and tree F1 0.
 - **It can cut one tree into parts.** In one Norwegian plot, all 24 false trees were pieces of real trees.
 - **The Austrian field DBH does not fit the scan.** It is about 1.65 times the scanned trunk, also for very clear circles. I report this plot separately and did not correct it.
 - **Heights have no field check.** The dataset has none, so heights are compared with the hand-labelled trees only.
-- One model and one random seed.
+- One training run and one random seed for each model. PTv3 was not trained without laser intensity, because of the GPU time.
 
 ## Reports
 
 [Data](results/data_summary.md) · [Classes](results/segmentation.md) · [Tree finding](results/tree_segmentation.md) · [Measurements](results/measurements.md) ·
-[New regions](results/cross_region.md) · [Test rules](results/final_test_rules.md) · [**Final test**](results/final_test.md)
+[New regions](results/cross_region.md) · [Test rules](results/final_test_rules.md) · [**Final test**](results/final_test.md) ·
+[PTv3 validation](results/dl_comparison.md) · [PTv3 test rules](results/dl_final_test_rules.md) · [**PTv3 test**](results/dl_final_test.md)
 
 ## Run it
 
@@ -93,7 +143,11 @@ for s in collection_facts cross_region report_cross; do .venv/bin/python src/$s.
 
 The final test is `src/final_test.py test`. It stops if `results/final_test.json` exists, because the test runs only once.
 
+**PTv3:** `src/export_kaggle.py` writes the training data, and [the notebook](kaggle/ptv3_forest.ipynb) trains on Kaggle. Put its two output files in `kaggle_data/`, then run `src/evaluate_dl.py` for the validation.
+For the test, `src/predict_dl.py` needs the packages in [requirements-dl.txt](requirements-dl.txt). `src/final_test_dl.py` and `src/report_final_dl.py` do the rest.
+
 ## Credits
 
 - **Data:** FOR-instance, Puliti et al. 2023 ([arXiv:2309.01279](https://arxiv.org/abs/2309.01279)), [Zenodo](https://zenodo.org/records/8287792), CC BY 4.0. The data is not in this repository. The figures and tables here are made from it.
+- **PTv3:** Wu et al. 2024 ([arXiv:2312.10035](https://arxiv.org/abs/2312.10035)). The package `point-transformer-v3` is CC BY-NC 4.0 and is not in this repository.
 - **Code:** MIT licence. Parts are adapted from my [railway LiDAR project](https://github.com/big8uck/railway-lidar-inspection).
