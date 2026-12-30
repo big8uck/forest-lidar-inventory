@@ -1,0 +1,5 @@
+# Only for src/predict_dl.py (separate environment). Install the second package with --no-deps (licence CC BY-NC 4.0).
+numpy==2.4.6
+scipy==1.17.1
+torch==2.16.0
+# pip install --no-deps point-transformer-v3==0.1.2
