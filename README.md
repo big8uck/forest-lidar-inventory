@@ -46,7 +46,7 @@ It works well where trees stand apart and trunks have many laser points. It is w
 ## Deep learning vs Random Forest
 
 Point Transformer V3 (PTv3) is a neural network for point clouds. Here it replaces only the point labels (step 2 below).
-Finding and measuring the trees uses the same frozen code. It was chosen on validation data, and its test also ran **once**, with [rules](results/dl_final_test_rules.md) committed first.
+Finding and measuring the trees uses the same frozen code. The network was chosen on validation data, and its test also ran **once**, with [rules](results/dl_final_test_rules.md) committed first.
 
 **Test (11 plots, leak-free)**
 
@@ -110,13 +110,13 @@ Here the difference is small: mIoU 0.663 leak-free against 0.661, and tree F1 0.
 
 - **Split by plot, not by point.** Touching plots share points, so they stay on the same side of the split.
 - **No colour.** The colour in this dataset is paint from the labelling work. It gives away the answer.
-- **All choices on training and validation data.** The test files were opened only for the leak check and the one final run.
+- **All choices on training and validation data.** The test files were opened only for the leak check and for one final run per model.
 - **The error and the share of measured trees are always shown together.** A method can look accurate when it skips the hard trees.
 
 ## Known limits
 
 - **It does not notice a wrong circle.** A check for impossible trunk sizes is the clear next step. I did not add it after I saw the test.
-- **It can cut one tree into parts.** In one Norwegian plot, all 24 false trees were pieces of real trees.
+- **It can cut one tree into parts.** In one Norwegian plot, all 24 false trees of the Random Forest pipeline were pieces of real trees. With PTv3, this plot has 6 false trees.
 - **The Austrian field DBH does not fit the scan.** It is about 1.65 times the scanned trunk, also for very clear circles. I report this plot separately and did not correct it.
 - **Heights have no field check.** The dataset has none, so heights are compared with the hand-labelled trees only.
 - One training run and one random seed for each model. PTv3 was not trained without laser intensity, because of the GPU time.
@@ -143,8 +143,23 @@ for s in collection_facts cross_region report_cross; do .venv/bin/python src/$s.
 
 The final test is `src/final_test.py test`. It stops if `results/final_test.json` exists, because the test runs only once.
 
-**PTv3:** `src/export_kaggle.py` writes the training data, and [the notebook](kaggle/ptv3_forest.ipynb) trains on Kaggle. Put its two output files in `kaggle_data/`, then run `src/evaluate_dl.py` for the validation.
-For the test, `src/predict_dl.py` needs the packages in [requirements-dl.txt](requirements-dl.txt). `src/final_test_dl.py` and `src/report_final_dl.py` do the rest.
+**PTv3** (after the steps above):
+
+1. Run `src/export_kaggle.py`. Upload the files in `kaggle_data/` to Kaggle as a dataset.
+2. Train with [the notebook](kaggle/ptv3_forest.ipynb) (8.5 h on a T4). Its first cell explains how.
+3. Unzip `dl_predictions.zip` into `kaggle_data/dl_predictions/`. Put `ptv3_best.pt` in `kaggle_data/`.
+4. Compare on validation, then check the prediction on your own computer:
+
+```bash
+.venv/bin/python src/cross_region.py check && .venv/bin/python src/evaluate_dl.py
+# PyTorch has its own environment
+python3.11 -m venv .venv-dl && .venv-dl/bin/pip install -r requirements-dl.txt
+.venv-dl/bin/pip install --no-deps point-transformer-v3==0.1.2
+.venv-dl/bin/python src/predict_dl.py check && .venv/bin/python src/final_test_dl.py check
+```
+
+The PTv3 test is the same two scripts with `test`, then `src/report_final_dl.py`. It also runs only once: it stops if `results/dl_final_test.json` exists.
+It uses the test files that `src/final_test.py test` prepared.
 
 ## Credits
 
