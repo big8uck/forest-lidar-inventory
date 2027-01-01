@@ -8,6 +8,7 @@ float16 like in export_kaggle.py. Labels are not read.
 It needs PyTorch, which the rest of the project does not use, so it has its own environment (see README):
   .venv-dl/bin/python src/predict_dl.py check     validation files -> data/processed/cross/ptv3_local/
   .venv-dl/bin/python src/predict_dl.py test      the 11 test files -> data/processed_test/cross/ptv3/ (resumes per file)
+  .venv-dl/bin/python src/predict_dl.py dir <folder>     all plots of another processed folder (src/revisit.py; never test files)
   .venv-dl/bin/python src/predict_dl.py time <validation file> cpu mps     only the three fullest windows, for the speed
 """
 
@@ -122,6 +123,15 @@ def main() -> None:
             with np.load(ROOT / "kaggle_data" / "dl_predictions" / f"{name}.npz") as k:
                 m = p < 255
                 print(f"  {device}: same class as Kaggle for {100 * (p[m] == k['pred'][m]).mean():.3f} % of {m.sum():,} voxels", flush=True)
+        return
+    if mode == "dir":
+        base = Path(sys.argv[2]).resolve()
+        if "processed_test" in base.parts:
+            sys.exit("This mode is not for the test files.")
+        out, model = base / "cross" / "ptv3", load_model("cpu")
+        out.mkdir(parents=True, exist_ok=True)
+        for f in sorted((base / "trees").glob("*.npz")):
+            np.save(out / f"{f.stem}.pred.npy", predict(model, *load_voxels(base, f.stem), "cpu"))
         return
     if mode not in ("check", "test"):
         sys.exit(__doc__)

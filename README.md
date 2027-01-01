@@ -1,4 +1,26 @@
-# Forest LiDAR inventory: from drone scan to single trees
+# Forest LiDAR inventory
+
+**Finding the same trees again, with the trees themselves as landmarks.**
+
+After a bushfire, people need to measure the **same trees** again and again: how much fuel is there, and how does the forest recover?
+Under the trees, a quick satellite position can be wrong by metres. So this project uses the trunks as landmarks:
+
+**find the trunks → make a tree map → find the place of a new scan from its trunk pattern → compare the same trees → report a change only when it is larger than the measurement error.**
+
+![The trunks of a new scan before and after the match](results/figures/localisation_match.png)
+
+| Question (validation plots) | Answer |
+|---|---|
+| Can it find the place of a second scan from trunks only? | **Yes**, with about 4 cm error, also with 80 % of the trees removed |
+| Does it find the same trees again? | **137 of 138** |
+| And with a GPS error of 2–5 m only? | In the two dense spruce plots, 86–92 % of the trees get matched to the wrong tree. In an open pine plot, 5 % |
+| Which change in trunk diameter is more than noise? | **12 cm for one tree, 1.7 cm for the mean of 50 trees** (3 cm if all trees share an error). Yearly growth of one tree is not visible |
+
+**What this is not:** the data is healthy forest, **not post-fire data**, and it has **no real repeat visits**. The two "visits" are flights of the same day.
+
+[**The story in plain words**](docs/STORY.md) · [Localisation report](results/localisation.md) · [Tree map (CSV)](results/tree_map.csv)
+
+## The base: from drone scan to single trees
 
 Finds single trees in drone laser scans of forests and measures them: **trunk diameter (DBH), height and crown width**.
 It uses hand-made geometric features, a Random Forest and a path search. It runs on a laptop with 8 GB of RAM and no GPU.
@@ -105,6 +127,11 @@ Here the difference is small: mIoU 0.663 leak-free against 0.661, and tree F1 0.
 | 3. Find trees | Cluster trunk points at 1–3 m height. Each point joins the trunk with the cheapest path through the cloud | [trees.py](src/trees.py) |
 | 4. Split joined trunks | Fit circles at breast height. Two good circles make two trees | [split_trunks.py](src/split_trunks.py) |
 | 5. Measure | Circles in five thin slices give the DBH. Height and crown width come from the tree's points | [circles.py](src/circles.py), [measure.py](src/measure.py) |
+| 6. Tree map | One row per tree: position, sizes, and how far to trust the DBH | [treemap.py](src/treemap.py) |
+| 7. Localise | Match triangles of trunks, then a fine step (ICP). It says "I do not know" when the match is weak | [localise.py](src/localise.py) |
+| 8. Compare | Match the same trees of two visits and measure the normal error | [revisit.py](src/revisit.py), [repeat.py](src/repeat.py) |
+
+Steps 6–8 use the PTv3 classes (see above), because PTv3 was better on validation data.
 
 **Choices that keep the scores honest**
 
@@ -119,13 +146,14 @@ Here the difference is small: mIoU 0.663 leak-free against 0.661, and tree F1 0.
 - **It can cut one tree into parts.** In one Norwegian plot, all 24 false trees of the Random Forest pipeline were pieces of real trees. With PTv3, this plot has 6 false trees.
 - **The Austrian field DBH does not fit the scan.** It is about 1.65 times the scanned trunk, also for very clear circles. I report this plot separately and did not correct it.
 - **Heights have no field check.** The dataset has none, so heights are compared with the hand-labelled trees only.
+- **Repeat visits were only simulated** with flights of one day, in two Norwegian plots. Growth, seasons, other scanners and burnt trees were not tested.
 - One training run and one random seed for each model. PTv3 was not trained without laser intensity, because of the GPU time.
 
 ## Reports
 
 [Data](results/data_summary.md) · [Classes](results/segmentation.md) · [Tree finding](results/tree_segmentation.md) · [Measurements](results/measurements.md) ·
 [New regions](results/cross_region.md) · [Test rules](results/final_test_rules.md) · [**Final test**](results/final_test.md) ·
-[PTv3 validation](results/dl_comparison.md) · [PTv3 test rules](results/dl_final_test_rules.md) · [**PTv3 test**](results/dl_final_test.md)
+[**Localisation and repeat visits**](results/localisation.md) · [PTv3 validation](results/dl_comparison.md) · [PTv3 test rules](results/dl_final_test_rules.md) · [**PTv3 test**](results/dl_final_test.md)
 
 ## Run it
 
@@ -158,11 +186,17 @@ python3.11 -m venv .venv-dl && .venv-dl/bin/pip install -r requirements-dl.txt
 .venv-dl/bin/python src/predict_dl.py check && .venv/bin/python src/final_test_dl.py check
 ```
 
-The PTv3 test is the same two scripts with `test`, then `src/report_final_dl.py`. It also runs only once: it stops if `results/dl_final_test.json` exists.
+**Tree map, localisation and repeat visits** (validation plots, after the PTv3 steps above; about 45 min):
+
+```bash
+for s in treemap revisit localise repeat report_localisation; do .venv/bin/python src/$s.py; done
+```
+
+The PTv3 test is `predict_dl.py` and `final_test_dl.py` with `test`, then `src/report_final_dl.py`. It also runs only once: it stops if `results/dl_final_test.json` exists.
 It uses the test files that `src/final_test.py test` prepared.
 
 ## Credits
 
 - **Data:** FOR-instance, Puliti et al. 2023 ([arXiv:2309.01279](https://arxiv.org/abs/2309.01279)), [Zenodo](https://zenodo.org/records/8287792), CC BY 4.0. The data is not in this repository. The figures and tables here are made from it.
 - **PTv3:** Wu et al. 2024 ([arXiv:2312.10035](https://arxiv.org/abs/2312.10035)). The package `point-transformer-v3` is CC BY-NC 4.0 and is not in this repository.
-- **Code:** MIT licence. Parts are adapted from my [railway LiDAR project](https://github.com/big8uck/railway-lidar-inspection).
+- **Code:** MIT licence. Parts are adapted from an earlier project of mine.

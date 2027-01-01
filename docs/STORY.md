@@ -1,0 +1,186 @@
+# The story of this project
+
+*A script for a talk of about ten minutes. Each part starts with the one sentence to remember. All numbers come from the reports in [`results/`](../results/).*
+
+## In 60 seconds
+
+After a bushfire, people want to know how the forest recovers. For this they must measure **the same trees** again and again.
+But under the trees, a cheap satellite position can be wrong by metres. In a dense forest that leads to the wrong tree.
+
+So I use **the trees themselves as landmarks**. A program finds the trunks in a laser scan and puts them on a map.
+When a new scan comes, the program compares the pattern of trunks and finds the place again, like finding a place by the stars.
+Then it compares the same trees. It should report a change only when the change is larger than the normal measurement error.
+
+In my test, the place was found with an error of about **4 cm**, and **137 of 138** trees were found again.
+The honest limit: the trunk diameter of one tree can differ by **12 cm** between two scans when nothing changed. So yearly growth of one tree is not visible yet.
+
+**My data is not from a burnt forest, and it has no real repeat visits.** I tested the method, not the recovery of a forest.
+
+---
+
+## 1. The problem
+
+> **To see change, you must come back to the same tree.**
+
+- In the 2019–20 "Black Summer", bushfires burnt 8.5 million hectares of forest in southern and eastern Australia [1].
+- Two questions matter after a fire, and before the next one. **How does the forest recover? How much fuel is there?** "Fuel" means plants that can burn.
+- Laser scans can help. Scans on the ground showed how plants near the ground and in the crowns connect, in forests that burnt in 2019–20 [2].
+  Scans from the air showed the crowns of eucalypts years after a fire in 2009 [3].
+- One scan shows one moment. Recovery is a **change**, so it needs the same trees at two or more times.
+
+**LiDAR** is a laser scanner. It sends light pulses and measures how long they take to come back. The result is a cloud of millions of points in 3D.
+
+## 2. Why localisation?
+
+> **If the position is wrong by 3 metres, you measure the neighbour tree.**
+
+**Localisation** means finding out where you are on a map.
+
+- Satellite positioning (GNSS, often called GPS) is weaker under trees. Leaves and trunks block and bend the signal.
+- In one study under tall conifers, cheap receivers with short measurements were generally wrong by more than 5 to 20 metres.
+  Expensive survey receivers worked well, but they had to stand still for 15 minutes or more at each point [4].
+- So the exact statement is **not** "GPS never works in a forest". It is: **fast and cheap GPS under trees is not good enough to pick one tree.**
+- A drone above the trees has a good view of the sky. The problem is largest for people, robots and scanners **on the ground**.
+
+In my test I gave the scan a GPS error of 2–5 m. In the dense spruce plots, **86–92 %** of the trees were matched to the wrong tree.
+In an open pine plot, only 5 % were wrong. So localisation matters most where trees stand close together.
+
+Trunks are good landmarks. They stay in place for years, and their pattern is irregular. I am not the first to use them:
+GlobalMatch joins forest scans by trunk positions [5], TreePS finds a position from a trunk map [6], and TreeLoc++ does it for robots [7].
+What I add is the full chain on one laptop, from raw points to the question "is this change real?".
+
+## 3. The data
+
+> **The data fits the method, not the fire.**
+
+I used **FOR-instance** [8]: laser scans from drones in Norway, Czechia, Austria, New Zealand and Australia. People marked each tree by hand. It is free to use (CC BY 4.0).
+
+| Good for this project | Not in this data |
+|---|---|
+| Each tree is marked by hand, so I can check my results | No burnt forest |
+| Five countries and different forests | No real repeat visits |
+| Trunk diameters measured by hand in the field | No field heights |
+| Flight times are stored in the Norwegian files | Only one Australian site, and its scan is sparse |
+
+**How I made two "visits":** two Norwegian plots were scanned in several flights on one day, with a break of about 40 minutes.
+Flights before the break are visit 1. Flights after it are visit 2. They share no laser point.
+The trees did not grow in 40 minutes. So **every difference is a measurement error**, and that is exactly what I wanted to measure.
+
+## 4. The method
+
+> **Find trunks, make a map, match the pattern, compare the same trees.**
+
+1. **Label the points.** A neural network (Point Transformer V3) marks each point as ground, trunk, live branch or bare branch.
+2. **Find the trees.** The program looks for groups of trunk points at 1–3 m height. Each group starts one tree. Every other point joins the trunk with the easiest path through the cloud.
+3. **Measure.** It fits circles to the trunk at about 1.3 m. This gives the **DBH** (diameter at breast height), the most common number in forestry. It also measures height and crown width.
+4. **Make the map.** One row per tree: number, position, size, and how far to trust the diameter.
+5. **Find the place again.** Three trunks make a triangle. Its side lengths do not change when the scan is moved or turned.
+   The program looks for the same triangle on the map, tries the suggested place, and counts how many trunks fit. The best place wins. Then it makes small corrections.
+6. **Say "I do not know"** when too few trunks fit, or when two places fit almost equally well. A wrong place is worse than no place.
+7. **Compare, with a limit.** First measure how much the results differ when nothing changed. Report only changes above that.
+
+The labelling and measuring steps were finished and frozen before. I tested them once on closed test data.
+On that test the program found 249 of 298 trees, with 54 false trees. The localisation work used only the validation plots, and the test files stayed closed.
+
+## 5. The results
+
+> **Finding the tree again works very well. Measuring its growth does not work yet.**
+
+![The trunks of a new scan before and after the match](../results/figures/localisation_match.png)
+
+**Finding the place**
+
+| Test | Result |
+|---|---|
+| Visit 2 on the map of visit 1 | found every time, about 4 cm error |
+| 80 % of the trees removed | still found every time |
+| Only 5 to 8 trunks visible (4 m view) | found in 58–84 % of the trials; in the others it said "I do not know" |
+| Only 10 % of the laser points | found in both Norwegian plots; not found in the sparse Australian plot (only 6 trunks left) |
+| The right place is not on the map | it always said "I do not know" |
+
+It never chose a wrong place in these tests. But these are six small plots, so this is not a proof for every forest.
+
+**Finding the same trees:** 137 of 138 trees of visit 1 were found again. Where hand labels exist, it was the same tree in 61 of 61 pairs.
+
+**Comparing the same trees when nothing changed**
+
+| | Typical difference (median) | Limit for one tree | Limit for 50 trees |
+|---|---:|---:|---:|
+| Trunk diameter | 4.1 cm | 12 cm | 1.7 cm |
+| Height | 0.07 m | 2.8 m | 0.4 m |
+| Crown width | 0.16 m | 0.7 m | 0.1 m |
+
+"Limit" is the **smallest detectable change**: a smaller difference can be noise.
+
+- **Why is the limit smaller for a group?** Some errors are too high and some are too low. In an average they partly cancel.
+- **What does not cancel?** An error that all trees share. Here visit 2 was 1.3 cm thinner on average. With this included, the limit for 50 trees is about 3 cm.
+- **Why is the height limit so large when the typical difference is only 7 cm?** One tree in five differs by more than 1 m. Probably a treetop was given to the neighbour tree.
+
+**What does it mean for growth?** Eucalypts in 2,409 Australian plots grew about 0.2–0.6 cm per year on average [9].
+At that speed, 50 trees need about 3 to 19 years before their growth is larger than the error. One tree needs more than 20 years.
+
+![Differences in trunk diameter, and the smallest change for a group of trees](../results/figures/repeat_dbh.png)
+
+## 6. Where this can be used
+
+> **The idea is general: use fixed objects as landmarks, and know your error before you report a change.**
+
+- **After a fire:** go back to the same trees. Which ones fell? Which crowns are smaller? (Not tested on burnt forest.)
+- **Fuel checks:** compare the same small areas before and after a planned burn.
+- **Forest owners and carbon projects:** follow groups of trees over several years.
+- **Inspection of built things:** poles, signs and beams along a route can be landmarks in the same way. The same rule holds for wear: first measure the error, then report the change.
+
+## 7. Next steps
+
+1. **Real repeat scans.** LiPheStream is a free dataset: 458 trees in Finland, scanned 103 times in 18 months [10]. The scanner stood on a tower, so I must first check if the trunks are visible.
+2. **Better diameters.** More laser points per trunk, and a check that refuses impossible circles. This is the weakest step today.
+3. **Burnt forest in Australia.** Black bark, missing crowns and new shoots can confuse the program. It must be tested there before anyone uses it there.
+4. **Larger maps and planted rows.** Regular rows look the same in many places. That is the hardest case for this method.
+
+---
+
+## Questions people may ask
+
+**Is this post-fire data?** No. The forest is healthy. The fire is the reason for the work, not the content of the data.
+
+**Did you track growth?** No. Both "visits" are from one day. I measured how large a change must be before it can be seen.
+
+**Why not simply use better GPS?** You can, if you have a survey receiver and 15 minutes per point. Trunk matching needs no extra device and no waiting. They also work well together: GPS gives the area, the trunks give the exact tree.
+
+**How do you know that a pair is the same tree?** People gave each tree a number. I used these numbers only to check. The matching never sees them.
+
+**What if trees fell?** I removed up to 90 % of the trees at random. With 80 % removed, the place was still found every time. A real fire also changes the trees that stay, and I did not test that.
+
+**Why is the diameter error so large?** At breast height most trunks have fewer than 50 laser points, and here each visit has only half of the points. A circle through few points is uncertain.
+
+**What was hard?** To stay honest. I fixed the rules before I saw each result, opened the test data once per model, and show the errors next to the good numbers.
+
+## Short word list
+
+| Word | Meaning |
+|---|---|
+| Point cloud | Millions of 3D points from a laser scanner |
+| DBH | Trunk diameter at 1.3 m above the ground |
+| Crown | The branches and leaves of a tree |
+| Canopy | The roof of the forest, made by all crowns |
+| GNSS | Satellite positioning. GPS is one of the systems |
+| Landmark | A fixed thing that helps you find your place |
+| Validation data | Data to check choices during the work |
+| Test data | Data that stays closed until the end |
+| RMSE | A typical error that gives large mistakes more weight |
+| Bias | The average error: always a bit too high or too low |
+
+## Sources
+
+1. ABARES, *Australia's State of the Forests*, [Indicator 3.1b: fire in forests](https://www.agriculture.gov.au/abares/forestsaustralia/sofr/criterion-3/indicator-3.1b).
+2. Wilson, Bradstock and Bedward 2021, [Influence of fuel structure derived from terrestrial laser scanning on wildfire severity in logged forests](https://doi.org/10.1016/j.jenvman.2021.114011).
+3. Karna et al. 2019, [Legacy effects of wildfires on the crown structure of fire-tolerant eucalypt trees using airborne LiDAR](https://www.mdpi.com/2072-4292/11/20/2433).
+4. Strunk et al. 2025, [An examination of GNSS positioning under dense conifer forest canopy](https://research.fs.usda.gov/treesearch/68916).
+5. Wang et al. 2023, [GlobalMatch: registration of forest point clouds by matching relative stem positions](https://arxiv.org/abs/2112.11121).
+6. Salerno et al. 2026, [TreePS: tree-based positioning in forests](https://research.fs.usda.gov/treesearch/81324).
+7. Jung et al. 2026, [TreeLoc++: LiDAR localization in forests](https://arxiv.org/abs/2603.03695).
+8. Puliti et al. 2023, [FOR-instance](https://arxiv.org/abs/2309.01279), data on [Zenodo](https://zenodo.org/records/8287792), CC BY 4.0.
+9. Prior and Bowman 2014, [growth of eucalypts across Australia](https://www.frontiersin.org/articles/10.3389/fpls.2014.00260/full), Table 1.
+10. [LiPheStream](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11589874/), Scientific Data 2024.
+
+My own numbers: [localisation and repeat visits](../results/localisation.md) · [PTv3 test](../results/dl_final_test.md).
