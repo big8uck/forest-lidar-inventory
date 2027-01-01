@@ -13,6 +13,7 @@ Then it compares the same trees. It should report a change only when the change 
 
 In my test, the place was found with an error of about **4 cm**, and **137 of 138** trees were found again.
 The honest limit: the trunk diameter of one tree can differ by **12 cm** between two scans when nothing changed. So yearly growth of one tree is not visible yet.
+In a test with **synthetic** changes, the program noticed 105 of 106 removed trees, but not 5 cm of growth in one tree.
 
 **My data is not from a burnt forest, and it has no real repeat visits.** I tested the method, not the recovery of a forest.
 
@@ -125,16 +126,50 @@ I calculated this from the published growth rates and my measured repeatability.
 
 ![Differences in trunk diameter, and the smallest change for a group of trees](../results/figures/repeat_dbh.png)
 
-## 6. Where this can be used
+## 6. What changes we can and can't detect
+
+> **We can see that a tree is gone. We cannot see that a tree grew a little.**
+
+**This test is synthetic.** No tree died, burnt or grew. I changed the laser points of a healthy forest myself, so I know the right answer.
+It is like a fire drill: it tests the alarm, not the fire.
+
+**How:** visit 1 is "before". In visit 2, I made one change at a time. Then the whole program ran again and compared the trees.
+An alarm means that the change is larger than the normal error between two visits. I fixed these limits before I saw any result.
+
+| Synthetic change | Can we detect it? | Detected | False alarms |
+|---|---|---:|---:|
+| A whole tree is gone | **Yes** | 105 of 106 | 0.6 % |
+| 90 % of the live-branch points of a tree are gone | Partly | 73 % | 1.7 % |
+| 30 % or 60 % of them are gone | **No** | 2 % | 2–3 % |
+| Bushes burnt, where they were more than 10 % of the low points | **Yes** | 82 % | 1.2 % |
+| Bushes burnt, where there were few (below 5 %) | **No** | 0–7 % | 1.2 % |
+| One trunk grows by 1, 2 or 5 cm | **No** | 4–7 % | 2.3 % |
+| One trunk grows by 10 cm | Partly | 30 % | 2.3 % |
+| The mean of 30 trunks grows by 5 cm | **Yes**, with care | 98 % | 11 % |
+
+![Detection rate against the size of the change](../results/figures/change_detection_curves.png)
+
+**What I learned**
+
+- **A missing tree is a clear signal.** A trunk is there or it is not.
+- **Thinner leaves are hard to see.** When nothing changed, the number of leaf points per tree already varies a lot. Only a very large loss is clearly more than that.
+- **Crown width does not show scorch well.** A crown with fewer leaves mostly keeps its outline.
+- **Growth needs a group.** The errors of single trunks are larger than the growth.
+- **Groups also give false alarms.** In 11 % of the cases, 30 trees that did not grow still gave an alarm, because an error that all trees share does not cancel.
+- **About 16 of 100 unchanged trees got at least one alarm** when all alarms are used together. So a person must check the alarms.
+
+**What this test cannot tell:** dead trees usually stay standing for some time. Real fire changes bark, colour and shape. Months between two scans add more differences.
+
+## 7. Where this can be used
 
 > **The idea is general: use fixed objects as landmarks, and know your error before you report a change.**
 
-- **After a fire:** go back to the same trees. Which ones fell? Which crowns are smaller? (Not tested on burnt forest.)
+- **After a fire:** go back to the same trees. Which ones are gone? Which crowns lost almost all leaves? (Tested with synthetic changes only, not on burnt forest.)
 - **Fuel checks:** compare the same small areas before and after a planned burn.
 - **Forest owners and carbon projects:** follow groups of trees over several years.
 - **Inspection of built things:** poles, signs and beams along a route can be landmarks in the same way. The same rule holds for wear: first measure the error, then report the change.
 
-## 7. Next steps
+## 8. Next steps
 
 1. **Real repeat scans.** LiPheStream is a free dataset: 458 trees in Finland, scanned 103 times in 18 months [10]. The trunks are visible, but the scanner stood on a tower and saw each tree from one side only. So the trunk diameter will be harder to measure.
 2. **Better diameters.** More laser points per trunk, and a check that refuses impossible circles. This is the weakest step today.
@@ -148,6 +183,8 @@ I calculated this from the published growth rates and my measured repeatability.
 **Is this post-fire data?** No. The forest is healthy. The fire is the reason for the work, not the content of the data.
 
 **Did you track growth?** No. Both "visits" are from one day. I measured how large a change must be before it can be seen.
+
+**Did you detect real changes?** No. I made the changes in the data myself. This shows which changes are large enough to see. It does not show how well this works after a real fire.
 
 **Why not simply use better GPS?** You can, if you have a survey receiver and 15 minutes per point. Trunk matching needs no extra device and no waiting. They also work well together: GPS gives the area, the trunks give the exact tree.
 
@@ -188,4 +225,4 @@ I calculated this from the published growth rates and my measured repeatability.
 10. [LiPheStream](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11589874/), Scientific Data 2024.
 11. Lopatin et al. 2025, [Integrating pre-harvest UAV scans to enhance harvester tree localization accuracy](https://doi.org/10.5194/isprs-annals-X-2-W2-2025-117-2025) ([open copy](https://jukuri.luke.fi/bitstreams/89dfb3a5-90f5-435d-aaa3-86c9d9ed18f5/download)). The 2–5 m range is in its introduction, where it cites Kaartinen et al. 2015.
 
-My own numbers: [localisation and repeat visits](../results/localisation.md) · [PTv3 test](../results/dl_final_test.md).
+My own numbers: [localisation and repeat visits](../results/localisation.md) · [synthetic changes](../results/change_detection.md) · [PTv3 test](../results/dl_final_test.md).

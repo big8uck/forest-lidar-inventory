@@ -20,6 +20,27 @@ The GPS error is simulated. The 2–5 m range is reported in the literature for 
 
 **What this is not:** the data is healthy forest, **not post-fire data**, and it has **no real repeat visits**. The two "visits" are flights of the same day.
 
+### What changes we can and can't detect (synthetic test)
+
+**Synthetic:** no tree died, burnt or grew. I edited the laser points of one visit, one change at a time, and ran the whole pipeline again.
+The alarm limits come from the two unchanged visits and were [committed first](results/change_rules.md).
+
+| Synthetic change | Can we detect it? | Detected | False alarms |
+|---|---|---:|---:|
+| A whole tree is gone | **Yes** | 105 of 106 | 0.6 % |
+| 90 % of the live-branch points of a tree are gone | Partly | 73 % | 1.7 % |
+| 30 % or 60 % of them are gone | **No** | 2 % | 2–3 % |
+| Bushes burnt, where they were more than 10 % of the low points | **Yes** | 82 % | 1.2 % |
+| Bushes burnt, where there were few (below 5 %) | **No** | 0–7 % | 1.2 % |
+| One trunk grows by 1, 2 or 5 cm | **No** | 4–7 % | 2.3 % |
+| One trunk grows by 10 cm | Partly | 30 % | 2.3 % |
+| The mean of 30 trunks grows by 5 cm | **Yes**, with care | 98 % | 11 % |
+
+The 11 % are groups of 30 trees that did not grow. With all alarms together, about 16 of 100 unchanged trees get at least one alarm.
+[Full report](results/change_detection.md)
+
+![Detection rate against the size of the change](results/figures/change_detection_curves.png)
+
 [**The story in plain words**](docs/STORY.md) · [Localisation report](results/localisation.md) · [Tree map (CSV)](results/tree_map.csv)
 
 ## The base: from drone scan to single trees
@@ -132,8 +153,9 @@ Here the difference is small: mIoU 0.663 leak-free against 0.661, and tree F1 0.
 | 6. Tree map | One row per tree: position, sizes, and how far to trust the DBH | [treemap.py](src/treemap.py) |
 | 7. Localise | Match triangles of trunks, then a fine step (ICP). It says "I do not know" when the match is weak | [localise.py](src/localise.py) |
 | 8. Compare | Match the same trees of two visits and measure the normal error | [revisit.py](src/revisit.py), [repeat.py](src/repeat.py) |
+| 9. Detect change | Give an alarm when a change is larger than the normal error. Tested with synthetic changes | [change.py](src/change.py), [change_eval.py](src/change_eval.py) |
 
-Steps 6–8 use the PTv3 classes (see above), because PTv3 was better on validation data.
+Steps 6–9 use the PTv3 classes (see above), because PTv3 was better on validation data.
 
 **Choices that keep the scores honest**
 
@@ -148,14 +170,15 @@ Steps 6–8 use the PTv3 classes (see above), because PTv3 was better on validat
 - **It can cut one tree into parts.** In one Norwegian plot, all 24 false trees of the Random Forest pipeline were pieces of real trees. With PTv3, this plot has 6 false trees.
 - **The Austrian field DBH does not fit the scan.** It is about 1.65 times the scanned trunk, also for very clear circles. I report this plot separately and did not correct it.
 - **Heights have no field check.** The dataset has none, so heights are compared with the hand-labelled trees only.
-- **Repeat visits were only simulated** with flights of one day, in two Norwegian plots. Growth, seasons, other scanners and burnt trees were not tested.
+- **Repeat visits were only simulated** with flights of one day, in two Norwegian plots. Real growth, seasons, other scanners and burnt trees were not tested.
+- **The change test is synthetic.** I removed or moved points. A real fire changes a forest in more ways.
 - One training run and one random seed for each model. PTv3 was not trained without laser intensity, because of the GPU time.
 
 ## Reports
 
 [Data](results/data_summary.md) · [Classes](results/segmentation.md) · [Tree finding](results/tree_segmentation.md) · [Measurements](results/measurements.md) ·
 [New regions](results/cross_region.md) · [Test rules](results/final_test_rules.md) · [**Final test**](results/final_test.md) ·
-[**Localisation and repeat visits**](results/localisation.md) · [PTv3 validation](results/dl_comparison.md) · [PTv3 test rules](results/dl_final_test_rules.md) · [**PTv3 test**](results/dl_final_test.md)
+[**Localisation and repeat visits**](results/localisation.md) · [Change rules](results/change_rules.md) · [**Synthetic changes**](results/change_detection.md) · [PTv3 validation](results/dl_comparison.md) · [PTv3 test rules](results/dl_final_test_rules.md) · [**PTv3 test**](results/dl_final_test.md)
 
 ## Run it
 
@@ -192,6 +215,13 @@ python3.11 -m venv .venv-dl && .venv-dl/bin/pip install -r requirements-dl.txt
 
 ```bash
 for s in treemap revisit localise repeat report_localisation; do .venv/bin/python src/$s.py; done
+```
+
+**Synthetic changes** (after that; about 1.5 h):
+
+```bash
+.venv/bin/python src/change.py base && .venv/bin/python src/change_eval.py limits   # the limits first
+.venv/bin/python src/change.py all && .venv/bin/python src/change_eval.py score && .venv/bin/python src/report_change.py
 ```
 
 The PTv3 test is `predict_dl.py` and `final_test_dl.py` with `test`, then `src/report_final_dl.py`. It also runs only once: it stops if `results/dl_final_test.json` exists.
