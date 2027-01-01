@@ -63,6 +63,8 @@ Each test has 200 trials. Each trial moves the scan by up to 5 m and turns it by
 "Place found" means less than 0.5 m and less than 2° from the truth. Because the method uses only distances between trunks, the size of the shift and the turn does not change the difficulty.
 
 **GPS only** is the comparison: the scan gets a position error of 2–5 m in a random direction. Its compass is perfect, which is kind to GPS. Each tree then takes the nearest tree on the map.
+The range is literature background, not a measurement of this project: [Lopatin et al. 2025](https://doi.org/10.5194/isprs-annals-X-2-W2-2025-117-2025) report errors of often 2–5 m under dense canopy, citing Kaartinen et al. 2015.
+The harvesters in that paper had a smaller mean error, 1.52 m. This simulation uses the 2–5 m range.
 
 ![The trunks of a new scan before and after the match](figures/localisation_match.png)
 
@@ -204,13 +206,13 @@ The group rule removes random errors only. An error that all trees share stays, 
 With this bias added, the careful limit for 50 trees is **3.0 cm**, not 1.7 cm. Each visit has only half of the laser points, so a full scan may do better (not tested).
 
 **What this means for growth.** Eucalypts in 2,409 Australian plots grew 0.16–0.56 cm per year on average, from the least to the most productive climates
-([Prior and Bowman 2014](https://www.frontiersin.org/articles/10.3389/fpls.2014.00260/full)). At that speed:
+([Prior and Bowman 2014](https://www.frontiersin.org/articles/10.3389/fpls.2014.00260/full)). **Estimates** from these growth rates and the repeatability measured here, **not tested over years**:
 
 - One tree needs about 21 to 75 years before its growth is larger than the noise.
 - A group of 50 trees needs about 3 to 11 years, or 5 to 19 years with the bias added.
 
 So this scan and this method can follow **groups over several years**, or large changes such as a fallen tree. They cannot show the yearly growth of one tree.
-This is a calculation from one day of data. It was not tested over years.
+The repeatability comes from one day of data.
 
 ## Limits
 

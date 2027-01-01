@@ -16,6 +16,8 @@ Under the trees, a quick satellite position can be wrong by metres. So this proj
 | And with a GPS error of 2–5 m only? | In the two dense spruce plots, 86–92 % of the trees get matched to the wrong tree. In an open pine plot, 5 % |
 | Which change in trunk diameter is more than noise? | **12 cm for one tree, 1.7 cm for the mean of 50 trees** (3 cm if all trees share an error). Yearly growth of one tree is not visible |
 
+The GPS error is simulated. The 2–5 m range is reported in the literature for GNSS under dense canopy ([Lopatin et al. 2025](https://doi.org/10.5194/isprs-annals-X-2-W2-2025-117-2025), citing Kaartinen et al. 2015).
+
 **What this is not:** the data is healthy forest, **not post-fire data**, and it has **no real repeat visits**. The two "visits" are flights of the same day.
 
 [**The story in plain words**](docs/STORY.md) · [Localisation report](results/localisation.md) · [Tree map (CSV)](results/tree_map.csv)
@@ -31,7 +33,7 @@ A neural network (PTv3) was then tested in place of the Random Forest: [it finds
 *A 3 m thick slice through a Norwegian spruce plot (validation data).*
 
 **Why it matters:** a forest inventory tells owners how much wood and carbon a forest holds. Today, people measure trunks by hand.
-**DBH** (diameter at breast height) is the trunk thickness 1.3 m above the ground. It is the most used number in forestry.
+**DBH** (diameter at breast height) is the trunk thickness 1.3 m above the ground. DBH is a standard measurement in forest inventory.
 
 ## Results on the test plots
 

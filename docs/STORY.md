@@ -36,16 +36,19 @@ The honest limit: the trunk diameter of one tree can differ by **12 cm** between
 
 **Localisation** means finding out where you are on a map.
 
-- Satellite positioning (GNSS, often called GPS) is weaker under trees. Leaves and trunks block and bend the signal.
+- Satellite positioning (GNSS, often called GPS) is weaker under trees. The canopy blocks and reflects satellite signals, so positioning under trees is less reliable.
 - One paper reports that cheap receivers with short measurements in the forest are generally wrong by more than 5 to 20 metres.
   Its own test, under tall conifers, shows that expensive survey receivers work well if they measure for 15 minutes or more at each point [4].
 - So the exact statement is **not** "GPS never works in a forest". It is: **fast and cheap GPS under trees is not good enough to pick one tree.**
-- A drone above the trees has a good view of the sky. The problem is largest for people, robots and scanners **on the ground**.
+- A drone above the canopy has a clearer view of the sky. The problem is largest for people, robots and scanners **on the ground**.
 
-In my test I gave the scan a GPS error of 2–5 m. In the dense spruce plots, **86–92 %** of the trees were matched to the wrong tree.
+**Why 2–5 m in my test?** The literature reports this range: even high-end receivers under dense canopy often had errors of 2–5 m [11].
+Errors can also be smaller: the forest machines in that same paper had a mean error of 1.52 m. My simulation uses the 2–5 m range. I did not measure a real GPS.
+
+In the dense spruce plots, **86–92 %** of the trees were matched to the wrong tree.
 In an open pine plot, only 5 % were wrong. So localisation matters most where trees stand close together.
 
-Trunks are good landmarks. They stay in place for years, and their pattern is irregular. I am not the first to use them:
+Trunks are good landmarks. They stay in place and form irregular patterns, which makes them useful as landmarks. I am not the first to use them:
 GlobalMatch joins forest scans by trunk positions [5], TreePS finds a position from a trunk map [6], and TreeLoc++ does it for robots [7].
 What I add is the full chain on one laptop, from raw points to the question "is this change real?".
 
@@ -72,7 +75,7 @@ The trees did not grow in 40 minutes. So **every difference is a measurement err
 
 1. **Label the points.** A neural network (Point Transformer V3) marks each point as ground, trunk, live branch or bare branch.
 2. **Find the trees.** The program looks for groups of trunk points at 1–3 m height. Each group starts one tree. Every other point joins the trunk with the easiest path through the cloud.
-3. **Measure.** It fits circles to the trunk at about 1.3 m. This gives the **DBH** (diameter at breast height), the most common number in forestry. It also measures height and crown width.
+3. **Measure.** It fits circles to the trunk at about 1.3 m. This gives the **DBH** (diameter at breast height). DBH is a standard measurement in forest inventory. It also measures height and crown width.
 4. **Make the map.** One row per tree: number, position, size, and how far to trust the diameter.
 5. **Find the place again.** Three trunks make a triangle. Its side lengths do not change when the scan is moved or turned.
    The program looks for the same triangle on the map, tries the suggested place, and counts how many trunks fit. The best place wins. Then it makes small corrections.
@@ -117,7 +120,8 @@ It never chose a wrong place in these tests. But these are six small plots, so t
 - **Why is the height limit so large when the typical difference is only 7 cm?** One tree in five differs by more than 1 m. Probably a treetop was given to the neighbour tree.
 
 **What does it mean for growth?** Eucalypts in 2,409 Australian plots grew about 0.2–0.6 cm per year on average [9].
-At that speed, 50 trees need about 3 to 19 years before their growth is larger than the error. One tree needs more than 20 years.
+**My estimate:** 50 trees need about 3 to 19 years before their growth is larger than the error, and one tree needs more than 20 years.
+I calculated this from the published growth rates and my measured repeatability. It was **not tested over years**.
 
 ![Differences in trunk diameter, and the smallest change for a group of trees](../results/figures/repeat_dbh.png)
 
@@ -182,5 +186,6 @@ At that speed, 50 trees need about 3 to 19 years before their growth is larger t
 8. Puliti et al. 2023, [FOR-instance](https://arxiv.org/abs/2309.01279), data on [Zenodo](https://zenodo.org/records/8287792), CC BY 4.0.
 9. Prior and Bowman 2014, [growth of eucalypts across Australia](https://www.frontiersin.org/articles/10.3389/fpls.2014.00260/full), Table 1.
 10. [LiPheStream](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11589874/), Scientific Data 2024.
+11. Lopatin et al. 2025, [Integrating pre-harvest UAV scans to enhance harvester tree localization accuracy](https://doi.org/10.5194/isprs-annals-X-2-W2-2025-117-2025) ([open copy](https://jukuri.luke.fi/bitstreams/89dfb3a5-90f5-435d-aaa3-86c9d9ed18f5/download)). The 2–5 m range is in its introduction, where it cites Kaartinen et al. 2015.
 
 My own numbers: [localisation and repeat visits](../results/localisation.md) · [PTv3 test](../results/dl_final_test.md).

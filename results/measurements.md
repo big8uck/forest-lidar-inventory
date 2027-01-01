@@ -20,7 +20,7 @@ Written by `src/report_measurements.py`. Text template: `src/measurements_templa
 
 | word | meaning |
 | --- | --- |
-| DBH | Diameter at breast height: the thickness of the trunk 1.3 m above the ground. The most used number in forestry. |
+| DBH | Diameter at breast height: the thickness of the trunk 1.3 m above the ground. A standard measurement in forest inventory. |
 | Field DBH | The DBH that a person measured in the forest. |
 | Bias | The average error. Plus means "measured too thick". |
 | RMSE | The typical size of an error. Large errors count more. |
