@@ -1,6 +1,6 @@
 """Step 7b: compare the deep-learning predictions from Kaggle (PTv3) with the frozen Random Forest. VALIDATION only.
 
-Copied from the rail project (evaluate_dl.py) and adapted. Both models go through the same function, cross_region.evaluate:
+Adapted from an earlier point-cloud pipeline. Both models go through the same function, cross_region.evaluate:
 the FROZEN Steps 3-4 (Method A with the held-out setting per plot, trunk split, circles) on the unsmoothed classes.
 Rule, fixed before any PTv3 result existed: the headline mIoU is the RF with its 0.40 m smoothing (part of the frozen
 Step 2) against PTv3 without smoothing. Both models are also shown the other way. Trees and DBH never use smoothing.

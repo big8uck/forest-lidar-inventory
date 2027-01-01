@@ -22,7 +22,7 @@ The honest limit: the trunk diameter of one tree can differ by **12 cm** between
 
 > **To see change, you must come back to the same tree.**
 
-- In the 2019–20 "Black Summer", bushfires burnt 8.5 million hectares of forest in southern and eastern Australia [1].
+- In the 2019–20 "Black Summer", fire affected 10.3 million hectares in southern and eastern Australia (up to the end of April 2020). Of this, 8.5 million hectares was forest [1].
 - Two questions matter after a fire, and before the next one. **How does the forest recover? How much fuel is there?** "Fuel" means plants that can burn.
 - Laser scans can help. Scans on the ground showed how plants near the ground and in the crowns connect, in forests that burnt in 2019–20 [2].
   Scans from the air showed the crowns of eucalypts years after a fire in 2009 [3].
@@ -37,8 +37,8 @@ The honest limit: the trunk diameter of one tree can differ by **12 cm** between
 **Localisation** means finding out where you are on a map.
 
 - Satellite positioning (GNSS, often called GPS) is weaker under trees. Leaves and trunks block and bend the signal.
-- In one study under tall conifers, cheap receivers with short measurements were generally wrong by more than 5 to 20 metres.
-  Expensive survey receivers worked well, but they had to stand still for 15 minutes or more at each point [4].
+- One paper reports that cheap receivers with short measurements in the forest are generally wrong by more than 5 to 20 metres.
+  Its own test, under tall conifers, shows that expensive survey receivers work well if they measure for 15 minutes or more at each point [4].
 - So the exact statement is **not** "GPS never works in a forest". It is: **fast and cheap GPS under trees is not good enough to pick one tree.**
 - A drone above the trees has a good view of the sky. The problem is largest for people, robots and scanners **on the ground**.
 
@@ -132,7 +132,7 @@ At that speed, 50 trees need about 3 to 19 years before their growth is larger t
 
 ## 7. Next steps
 
-1. **Real repeat scans.** LiPheStream is a free dataset: 458 trees in Finland, scanned 103 times in 18 months [10]. The scanner stood on a tower, so I must first check if the trunks are visible.
+1. **Real repeat scans.** LiPheStream is a free dataset: 458 trees in Finland, scanned 103 times in 18 months [10]. The trunks are visible, but the scanner stood on a tower and saw each tree from one side only. So the trunk diameter will be harder to measure.
 2. **Better diameters.** More laser points per trunk, and a check that refuses impossible circles. This is the weakest step today.
 3. **Burnt forest in Australia.** Black bark, missing crowns and new shoots can confuse the program. It must be tested there before anyone uses it there.
 4. **Larger maps and planted rows.** Regular rows look the same in many places. That is the hardest case for this method.
@@ -172,7 +172,7 @@ At that speed, 50 trees need about 3 to 19 years before their growth is larger t
 
 ## Sources
 
-1. ABARES, *Australia's State of the Forests*, [Indicator 3.1b: fire in forests](https://www.agriculture.gov.au/abares/forestsaustralia/sofr/criterion-3/indicator-3.1b).
+1. ABARES, *Australia's State of the Forests*, [supporting information for Indicator 3.1b: area of forest burnt](https://www.agriculture.gov.au/node/10040).
 2. Wilson, Bradstock and Bedward 2021, [Influence of fuel structure derived from terrestrial laser scanning on wildfire severity in logged forests](https://doi.org/10.1016/j.jenvman.2021.114011).
 3. Karna et al. 2019, [Legacy effects of wildfires on the crown structure of fire-tolerant eucalypt trees using airborne LiDAR](https://www.mdpi.com/2072-4292/11/20/2433).
 4. Strunk et al. 2025, [An examination of GNSS positioning under dense conifer forest canopy](https://research.fs.usda.gov/treesearch/68916).

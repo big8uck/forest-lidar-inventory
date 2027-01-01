@@ -1,6 +1,6 @@
 """Step 7a: export the 5 cm voxels of TRAIN and VALIDATION for the deep-learning notebook on Kaggle.
 
-Copied from the rail project (export_colab.py) and adapted. Only dev files: the test split is never read.
+Adapted from an earlier point-cloud pipeline. Only dev files: the test split is never read.
 The voxels come from data/processed/ (Step 2), so the collection offset is applied and duplicates are removed.
 RMIT and TUWIEN are one dev file each: it is cut into a train part and a validation part. The 1 m buffer stays in the
 train part as context, without a label.

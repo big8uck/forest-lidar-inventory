@@ -1,4 +1,4 @@
-"""Step 2d: Random Forest, tuned lightly on VALIDATION only (copied from the rail project, adapted).
+"""Step 2d: Random Forest, tuned lightly on VALIDATION only (adapted from an earlier point-cloud pipeline).
 
 Headline metric: pooled mIoU over the 4 merged classes, all validation voxels together.
 Order: 1. sampling scheme, 2. small parameter grid, 3. smoothing radius for the chosen model,

@@ -1,4 +1,4 @@
-"""Step 2b: clean and downsample every DEV file (copied from the rail project, adapted).
+"""Step 2b: clean and downsample every DEV file (adapted from an earlier point-cloud pipeline).
 
 Per file: remove dev points inside NIBIO test circles -> remove exact duplicates (same
 x, y, z) -> subtract the collection offset -> intensity to percentile rank -> 5 cm voxels.

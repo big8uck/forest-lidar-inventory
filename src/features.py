@@ -1,7 +1,7 @@
-"""Step 2c: features per voxel (copied from the rail project, adapted to forest).
+"""Step 2c: features per voxel (adapted from an earlier point-cloud pipeline).
 
-Changes from the rail version: no RGB; no track features; raw neighbour counts replaced
-by count ratios; larger radii (trunks and crowns are bigger than rails); ground model
+Changes from the earlier version: no RGB; no features for long straight objects; raw neighbour counts replaced
+by count ratios; larger radii (trunks and crowns are large); ground model
 instead of a cell percentile; return features; one extra shape feature, axis_verticality.
 Out-points are neighbours, but get no feature row. Labels are used ONLY to skip them.
 

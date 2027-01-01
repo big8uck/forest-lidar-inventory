@@ -1,6 +1,6 @@
 """Shared I/O for FOR-instance: find the data, read the split, read LAS files.
 
-Copied from the rail project (src/pointio.py) and adapted: LAS only, the split
+Adapted from an earlier point-cloud pipeline: LAS only, the split
 comes from a CSV instead of folders, and test files are guarded.
 Files are only read, never modified.
 """

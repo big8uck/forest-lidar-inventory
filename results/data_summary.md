@@ -41,19 +41,19 @@ include test. All other numbers on this page are from **dev** files.
 | RMIT | Australia | 1 | 1 | 1.5 | 0.4 | 2,834 | 523 | 5.5 |
 | SCION | New Zealand | 3 | 2 | 8.4 | 6.6 | 2,052 | 4,084 | 4.3 |
 
-- The scans come from Riegl laser scanners on drones, so the laser looks **down**. The rail points were closer together (about 2.4 cm).
+- The scans come from Riegl laser scanners on drones, so the laser looks **down**. The points of my earlier point-cloud pipeline were closer together (about 2.4 cm).
 - Density is points per m² of ground, over all heights. A forest is up to about 38 m tall, so each m² shares its points between
   ground, trunk and crown. Trunks get few points because the crowns block the laser.
-- Density differs by about 17 times between NIBIO and RMIT. The rail robustness test showed that raw neighbour counts fail when density changes.
+- Density differs by about 17 times between NIBIO and RMIT. The robustness test of the earlier pipeline showed that raw neighbour counts fail when density changes.
 - RMIT and TUWIEN are one continuous area each, cut into `train.las` (dev) and `test.las`. The others are separate plots.
 - Forest types (from the paper): NIBIO = spruce forest; CULS = even-aged Scots pine; TUWIEN = mixed deciduous river forest, scanned leaf-off;
   RMIT = dry eucalypt forest; SCION = planted radiata pine.
 
 ## 2. File format and fields
 
-- Format: LAS 1.2, uncompressed, 1 mm resolution. Read with `laspy`. The rail data was PLY.
+- Format: LAS 1.2, uncompressed, 1 mm resolution. Read with `laspy`. The earlier data was PLY.
 - Useful fields: `x y z`, `intensity`, `return_number`, `number_of_returns`, `scan_angle_rank`, `classification`, `treeID`.
-- **Return number is new compared with the rail data.** One laser pulse can hit a leaf, then a branch, then the ground. Each hit is a "return".
+- **Return number is new compared with the earlier data.** One laser pulse can hit a leaf, then a branch, then the ground. Each hit is a "return".
   This helps to separate crown from trunk and ground. The maximum is 4 to 7 returns, depending on the collection.
 - `gps_time` exists only in NIBIO and TUWIEN. `point_source_id` (flight line number) has real values only in NIBIO.
 - `treeSP` (NIBIO, CULS, SCION) is not documented. It looks like a species code. CULS: code 2 = 27 trees; NIBIO: code 1 = 330 trees, code 2 = 36 trees, code 3 = 48 trees; SCION: code 4 = 92 trees.
@@ -73,7 +73,7 @@ include test. All other numbers on this page are from **dev** files.
 
 - **Out-points** are trees and plants outside the measured plot. They were not labelled in detail. Keep them as neighbours when computing features,
   but do not train on them or score them.
-- As in the rail data, the classes are unbalanced. Live branches dominate and the stem is only about 5 % of the labelled points.
+- As in the earlier data, the classes are unbalanced. Live branches dominate and the stem is only about 5 % of the labelled points.
 - **The ground labels are not consistent between countries:**
   - NIBIO: most "low vegetation" is only about 9 cm above the terrain, so much of it is really ground. Terrain itself is only 0.6 % of points.
   - CULS: there is no low-vegetation class. Everything low is terrain.
@@ -82,7 +82,7 @@ include test. All other numbers on this page are from **dev** files.
 - The paper warns that the live/woody branch border is rough, and that stem labels are weaker high in the tree.
 
 **Tree labels.** `treeID` gives each tree a number. 0 means "not a tree". In dev, no ground, vegetation or out-point has a tree number.
-The same number can appear in different plots, so the unique key is collection + plot + `treeID`. The rail data had no labels for single objects.
+The same number can appear in different plots, so the unique key is collection + plot + `treeID`. The earlier data had no labels for single objects.
 
 ## 4. Data problems to handle
 
@@ -96,7 +96,7 @@ The same number can appear in different plots, so the unique key is collection +
 
 - **RGB leaks the labels.** In most RGB files, stem, live branches and woody branches each have one (or nearly one) fixed colour.
   In RMIT and TUWIEN, each tree has its own colour. A model with RGB would look excellent and be useless. Six NIBIO dev files have no RGB.
-  In the rail project RGB was real colour and was a feature: remove it when copying `features.py`.
+  In the earlier pipeline RGB was real colour and was a feature. `features.py` is adapted from an earlier point-cloud pipeline, so RGB was removed from it.
 - **Intensity has a different scale in each collection.** Rescale it per collection, or leave it out, especially for the cross-region test.
 - **Exact duplicate points:** RMIT and TUWIEN store about one point in six twice, with the same label. Remove the copies first. NIBIO has 0.5 %.
 - **Tree points without a tree number:** some in RMIT and a few in TUWIEN. Use them for class training, but ignore them when scoring single trees.
@@ -173,24 +173,24 @@ The same geometry holds between dev and test plots:
 | SCION | 1,886,403 | 5,771,722 | -1 to 34 |
 
 - Values reach 6.7 million metres. A float32 number of that size has steps of 0.5 m, so a trunk would be destroyed.
-- The rail tiles were all on one line, so one offset worked. Here the plots are in five countries with different map systems.
+- The earlier tiles were all on one line, so one offset worked. Here the plots are in five countries with different map systems.
   After one global offset, the values would still be above one million.
 - Map systems stored in the files: NIBIO = EPSG:25832, CULS = EPSG:25833, SCION = EPSG:2193. RMIT and TUWIEN files do not state one.
   All units are metres.
 - One offset per collection keeps values below a few hundred metres and keeps neighbouring NIBIO plots aligned.
 
-## 8. Rail data compared with forest data
+## 8. Earlier pipeline data compared with forest data
 
-| topic | rail | forest | effect |
+| topic | earlier data | forest | effect |
 | --- | --- | --- | --- |
 | Format | PLY | LAS | new reader |
-| Unit | 100 m strip along the track | plot or small area | no main direction, so track code does not apply |
+| Unit | 100 m strip | plot or small area | no main direction, so code for strips does not apply |
 | Labels | class only | class and tree number | allows single-tree segmentation |
 | RGB | real | paint from labels | never use |
 | Returns | none | up to 7 per pulse | useful new features |
 | Density | similar in all tiles | about 17 times difference | use ratios, not raw neighbour counts |
 | Height | above a nearly flat bed | up to 38 m, on slopes | needs a ground model |
-| Reference | nominal track gauge | field DBH per tree | real check of the measurements |
+| Reference | nominal design size | field DBH per tree | real check of the measurements |
 
 ## 9. Licence
 

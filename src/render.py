@@ -1,4 +1,4 @@
-"""Side view of one validation plot: truth, prediction, errors (raster idea from the rail project).
+"""Side view of one validation plot: truth, prediction, errors (raster idea adapted from an earlier point-cloud pipeline).
 
 Usage: .venv/bin/python src/render.py [--plot NIBIO__plot_16] [--slab 3]
 """

@@ -1,5 +1,5 @@
 """Shared pieces for the Random Forest: labels, sampling, metrics, smoothing.
-Copied from the rail project (rfcommon.py, improve_rf.py) and adapted.
+Adapted from an earlier point-cloud pipeline.
 
 IoU of a class = correct voxels / (all voxels that are this class in the truth OR in the
 prediction). mIoU = mean over classes, so rare classes count as much as common ones.
