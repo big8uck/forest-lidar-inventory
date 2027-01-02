@@ -1,0 +1,667 @@
+{
+ "A": {
+  "2018": {
+   "points": 2170589,
+   "points_per_m2": 2.17,
+   "first_returns_per_m2": 1.2,
+   "points_per_m2_p5_p50_p95": [
+    0.78,
+    2.21,
+    3.98
+   ],
+   "empty_cells_percent": 0.0,
+   "classes_percent": {
+    "2": 15.43,
+    "3": 2.24,
+    "4": 1.97,
+    "5": 58.24,
+    "7": 0.0,
+    "12": 22.12
+   },
+   "pulse_returns_percent": {
+    "1": 18.6,
+    "2": 59.6,
+    "3": 20.5,
+    "4": 1.4,
+    "5": 0.0
+   },
+   "withheld": 0,
+   "z": [
+    142.7,
+    420.9
+   ],
+   "gps_time": [
+    206142319.5536549,
+    206142985.3951223
+   ],
+   "utc_about": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "version": "1.2",
+     "format": 3,
+     "created": "2021-10-09",
+     "points": 6933612,
+     "gps_standard": 0,
+     "crs": [],
+     "geo_keys": [
+      [
+       3072,
+       28355
+      ]
+     ]
+    }
+   ]
+  },
+  "2022": {
+   "points": 54161587,
+   "points_per_m2": 54.16,
+   "first_returns_per_m2": 26.34,
+   "points_per_m2_p5_p50_p95": [
+    28.85,
+    53.22,
+    85.58
+   ],
+   "empty_cells_percent": 0.0,
+   "classes_percent": {
+    "2": 18.74,
+    "3": 8.7,
+    "4": 6.47,
+    "5": 65.91,
+    "7": 0.18
+   },
+   "pulse_returns_percent": {
+    "1": 14.2,
+    "2": 42.0,
+    "3": 31.5,
+    "4": 10.1,
+    "5": 1.9,
+    "6": 0.3,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0,
+    "10": 0.0,
+    "11": 0.0
+   },
+   "withheld": 0,
+   "z": [
+    127.7,
+    431.7
+   ],
+   "gps_time": [
+    343352937.98256457,
+    343353734.106737
+   ],
+   "utc_about": [
+    "2022-08-01 01:35:37.982564",
+    "2022-08-01 01:48:54.106737"
+   ],
+   "files": [
+    {
+     "version": "1.4",
+     "format": 6,
+     "created": "2022-08-28",
+     "points": 13223999,
+     "gps_standard": 1,
+     "crs": [
+      "COMPD_CS[\"GDA2020 / MGA zone 55 / AHD\",PROJCS[\"GDA2020 / MGA zone 55 / AHD\",GEOGCS[\"GDA202"
+     ],
+     "geo_keys": [
+      [
+       3072,
+       32767
+      ]
+     ]
+    },
+    {
+     "version": "1.4",
+     "format": 6,
+     "created": "2022-08-28",
+     "points": 13745918,
+     "gps_standard": 1,
+     "crs": [
+      "COMPD_CS[\"GDA2020 / MGA zone 55 / AHD\",PROJCS[\"GDA2020 / MGA zone 55 / AHD\",GEOGCS[\"GDA202"
+     ],
+     "geo_keys": [
+      [
+       3072,
+       32767
+      ]
+     ]
+    },
+    {
+     "version": "1.4",
+     "format": 6,
+     "created": "2022-08-28",
+     "points": 12890366,
+     "gps_standard": 1,
+     "crs": [
+      "COMPD_CS[\"GDA2020 / MGA zone 55 / AHD\",PROJCS[\"GDA2020 / MGA zone 55 / AHD\",GEOGCS[\"GDA202"
+     ],
+     "geo_keys": [
+      [
+       3072,
+       32767
+      ]
+     ]
+    },
+    {
+     "version": "1.4",
+     "format": 6,
+     "created": "2022-08-28",
+     "points": 14301304,
+     "gps_standard": 1,
+     "crs": [
+      "COMPD_CS[\"GDA2020 / MGA zone 55 / AHD\",PROJCS[\"GDA2020 / MGA zone 55 / AHD\",GEOGCS[\"GDA202"
+     ],
+     "geo_keys": [
+      [
+       3072,
+       32767
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "B": {
+  "2018": {
+   "points": 1341551,
+   "points_per_m2": 1.34,
+   "first_returns_per_m2": 0.74,
+   "points_per_m2_p5_p50_p95": [
+    0.7,
+    0.87,
+    3.14
+   ],
+   "empty_cells_percent": 0.0,
+   "classes_percent": {
+    "2": 21.13,
+    "3": 4.09,
+    "4": 1.72,
+    "5": 57.82,
+    "12": 15.23
+   },
+   "pulse_returns_percent": {
+    "1": 18.1,
+    "2": 61.8,
+    "3": 18.8,
+    "4": 1.2,
+    "5": 0.0
+   },
+   "withheld": 0,
+   "z": [
+    123.8,
+    295.4
+   ],
+   "gps_time": [
+    206141143.6359501,
+    206142969.72925282
+   ],
+   "utc_about": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "version": "1.2",
+     "format": 3,
+     "created": "2021-10-09",
+     "points": 6933612,
+     "gps_standard": 0,
+     "crs": [],
+     "geo_keys": [
+      [
+       3072,
+       28355
+      ]
+     ]
+    }
+   ]
+  },
+  "2022": {
+   "points": 59271309,
+   "points_per_m2": 59.27,
+   "first_returns_per_m2": 30.46,
+   "points_per_m2_p5_p50_p95": [
+    33.11,
+    59.31,
+    85.9
+   ],
+   "empty_cells_percent": 0.0,
+   "classes_percent": {
+    "2": 15.72,
+    "3": 9.44,
+    "4": 9.42,
+    "5": 65.24,
+    "7": 0.18
+   },
+   "pulse_returns_percent": {
+    "1": 16.6,
+    "2": 46.3,
+    "3": 28.7,
+    "4": 7.2,
+    "5": 1.1,
+    "6": 0.1,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0
+   },
+   "withheld": 0,
+   "z": [
+    123.7,
+    315.8
+   ],
+   "gps_time": [
+    343352449.6019868,
+    343353271.45325875
+   ],
+   "utc_about": [
+    "2022-08-01 01:27:29.601987",
+    "2022-08-01 01:41:11.453259"
+   ],
+   "files": [
+    {
+     "version": "1.4",
+     "format": 6,
+     "created": "2022-08-28",
+     "points": 13879503,
+     "gps_standard": 1,
+     "crs": [
+      "COMPD_CS[\"GDA2020 / MGA zone 55 / AHD\",PROJCS[\"GDA2020 / MGA zone 55 / AHD\",GEOGCS[\"GDA202"
+     ],
+     "geo_keys": [
+      [
+       3072,
+       32767
+      ]
+     ]
+    },
+    {
+     "version": "1.4",
+     "format": 6,
+     "created": "2022-08-28",
+     "points": 14932710,
+     "gps_standard": 1,
+     "crs": [
+      "COMPD_CS[\"GDA2020 / MGA zone 55 / AHD\",PROJCS[\"GDA2020 / MGA zone 55 / AHD\",GEOGCS[\"GDA202"
+     ],
+     "geo_keys": [
+      [
+       3072,
+       32767
+      ]
+     ]
+    },
+    {
+     "version": "1.4",
+     "format": 6,
+     "created": "2022-08-28",
+     "points": 15495732,
+     "gps_standard": 1,
+     "crs": [
+      "COMPD_CS[\"GDA2020 / MGA zone 55 / AHD\",PROJCS[\"GDA2020 / MGA zone 55 / AHD\",GEOGCS[\"GDA202"
+     ],
+     "geo_keys": [
+      [
+       3072,
+       32767
+      ]
+     ]
+    },
+    {
+     "version": "1.4",
+     "format": 6,
+     "created": "2022-08-28",
+     "points": 14963364,
+     "gps_standard": 1,
+     "crs": [
+      "COMPD_CS[\"GDA2020 / MGA zone 55 / AHD\",PROJCS[\"GDA2020 / MGA zone 55 / AHD\",GEOGCS[\"GDA202"
+     ],
+     "geo_keys": [
+      [
+       3072,
+       32767
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "C": {
+  "2018": {
+   "points": 1404496,
+   "points_per_m2": 1.4,
+   "first_returns_per_m2": 0.81,
+   "points_per_m2_p5_p50_p95": [
+    0.65,
+    0.93,
+    2.66
+   ],
+   "empty_cells_percent": 0.0,
+   "classes_percent": {
+    "2": 19.29,
+    "3": 3.16,
+    "4": 4.67,
+    "5": 59.65,
+    "7": 0.0,
+    "12": 13.23
+   },
+   "pulse_returns_percent": {
+    "1": 22.0,
+    "2": 58.7,
+    "3": 18.5,
+    "4": 0.8,
+    "5": 0.0
+   },
+   "withheld": 0,
+   "z": [
+    74.8,
+    189.0
+   ],
+   "gps_time": [
+    206142945.27316332,
+    206144168.39708734
+   ],
+   "utc_about": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "version": "1.2",
+     "format": 3,
+     "created": "2021-10-09",
+     "points": 5704211,
+     "gps_standard": 0,
+     "crs": [],
+     "geo_keys": [
+      [
+       3072,
+       28355
+      ]
+     ]
+    }
+   ]
+  },
+  "2022": {
+   "points": 40178694,
+   "points_per_m2": 40.18,
+   "first_returns_per_m2": 24.21,
+   "points_per_m2_p5_p50_p95": [
+    21.41,
+    39.88,
+    61.3
+   ],
+   "empty_cells_percent": 0.0,
+   "classes_percent": {
+    "1": 0.0,
+    "2": 13.85,
+    "3": 15.62,
+    "4": 17.7,
+    "5": 52.63,
+    "7": 0.17,
+    "10": 0.01,
+    "14": 0.01
+   },
+   "pulse_returns_percent": {
+    "1": 29.1,
+    "2": 47.3,
+    "3": 19.6,
+    "4": 3.5,
+    "5": 0.4,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0
+   },
+   "withheld": 0,
+   "z": [
+    75.1,
+    211.5
+   ],
+   "gps_time": [
+    343353743.5266049,
+    343354520.16245043
+   ],
+   "utc_about": [
+    "2022-08-01 01:49:03.526605",
+    "2022-08-01 02:02:00.162450"
+   ],
+   "files": [
+    {
+     "version": "1.4",
+     "format": 6,
+     "created": "2022-08-28",
+     "points": 9881178,
+     "gps_standard": 1,
+     "crs": [
+      "COMPD_CS[\"GDA2020 / MGA zone 55 / AHD\",PROJCS[\"GDA2020 / MGA zone 55 / AHD\",GEOGCS[\"GDA202"
+     ],
+     "geo_keys": [
+      [
+       3072,
+       32767
+      ]
+     ]
+    },
+    {
+     "version": "1.4",
+     "format": 6,
+     "created": "2022-08-28",
+     "points": 9932254,
+     "gps_standard": 1,
+     "crs": [
+      "COMPD_CS[\"GDA2020 / MGA zone 55 / AHD\",PROJCS[\"GDA2020 / MGA zone 55 / AHD\",GEOGCS[\"GDA202"
+     ],
+     "geo_keys": [
+      [
+       3072,
+       32767
+      ]
+     ]
+    },
+    {
+     "version": "1.4",
+     "format": 6,
+     "created": "2022-08-15",
+     "points": 9597651,
+     "gps_standard": 1,
+     "crs": [
+      "COMPD_CS[\"GDA2020 / MGA zone 55 / AHD\",PROJCS[\"GDA2020 / MGA zone 55 / AHD\",GEOGCS[\"GDA202"
+     ],
+     "geo_keys": [
+      [
+       3072,
+       32767
+      ]
+     ]
+    },
+    {
+     "version": "1.4",
+     "format": 6,
+     "created": "2022-08-28",
+     "points": 10767611,
+     "gps_standard": 1,
+     "crs": [
+      "COMPD_CS[\"GDA2020 / MGA zone 55 / AHD\",PROJCS[\"GDA2020 / MGA zone 55 / AHD\",GEOGCS[\"GDA202"
+     ],
+     "geo_keys": [
+      [
+       3072,
+       32767
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "D": {
+  "2018": {
+   "points": 982233,
+   "points_per_m2": 0.98,
+   "first_returns_per_m2": 0.55,
+   "points_per_m2_p5_p50_p95": [
+    0.64,
+    0.82,
+    2.58
+   ],
+   "empty_cells_percent": 0.04,
+   "classes_percent": {
+    "2": 26.92,
+    "3": 1.93,
+    "4": 3.42,
+    "5": 61.51,
+    "7": 0.0,
+    "12": 6.21
+   },
+   "pulse_returns_percent": {
+    "1": 20.0,
+    "2": 58.2,
+    "3": 20.8,
+    "4": 1.1,
+    "5": 0.0
+   },
+   "withheld": 0,
+   "z": [
+    75.2,
+    276.2
+   ],
+   "gps_time": [
+    206140587.12908554,
+    206141171.43492365
+   ],
+   "utc_about": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "version": "1.2",
+     "format": 3,
+     "created": "2021-10-09",
+     "points": 5680319,
+     "gps_standard": 0,
+     "crs": [],
+     "geo_keys": [
+      [
+       3072,
+       28355
+      ]
+     ]
+    }
+   ]
+  },
+  "2022": {
+   "points": 40292699,
+   "points_per_m2": 40.29,
+   "first_returns_per_m2": 25.15,
+   "points_per_m2_p5_p50_p95": [
+    20.73,
+    41.45,
+    59.07
+   ],
+   "empty_cells_percent": 0.02,
+   "classes_percent": {
+    "2": 10.67,
+    "3": 12.15,
+    "4": 27.56,
+    "5": 49.46,
+    "7": 0.15,
+    "9": 0.0
+   },
+   "pulse_returns_percent": {
+    "1": 32.1,
+    "2": 47.9,
+    "3": 16.8,
+    "4": 2.8,
+    "5": 0.4,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0
+   },
+   "withheld": 0,
+   "z": [
+    75.2,
+    279.0
+   ],
+   "gps_time": [
+    343350757.0416025,
+    343351466.64665383
+   ],
+   "utc_about": [
+    "2022-08-01 00:59:17.041603",
+    "2022-08-01 01:11:06.646654"
+   ],
+   "files": [
+    {
+     "version": "1.4",
+     "format": 6,
+     "created": "2022-08-28",
+     "points": 8927597,
+     "gps_standard": 1,
+     "crs": [
+      "COMPD_CS[\"GDA2020 / MGA zone 55 / AHD\",PROJCS[\"GDA2020 / MGA zone 55 / AHD\",GEOGCS[\"GDA202"
+     ],
+     "geo_keys": [
+      [
+       3072,
+       32767
+      ]
+     ]
+    },
+    {
+     "version": "1.4",
+     "format": 6,
+     "created": "2022-08-28",
+     "points": 8755540,
+     "gps_standard": 1,
+     "crs": [
+      "COMPD_CS[\"GDA2020 / MGA zone 55 / AHD\",PROJCS[\"GDA2020 / MGA zone 55 / AHD\",GEOGCS[\"GDA202"
+     ],
+     "geo_keys": [
+      [
+       3072,
+       32767
+      ]
+     ]
+    },
+    {
+     "version": "1.4",
+     "format": 6,
+     "created": "2022-08-28",
+     "points": 10887164,
+     "gps_standard": 1,
+     "crs": [
+      "COMPD_CS[\"GDA2020 / MGA zone 55 / AHD\",PROJCS[\"GDA2020 / MGA zone 55 / AHD\",GEOGCS[\"GDA202"
+     ],
+     "geo_keys": [
+      [
+       3072,
+       32767
+      ]
+     ]
+    },
+    {
+     "version": "1.4",
+     "format": 6,
+     "created": "2022-08-28",
+     "points": 11722398,
+     "gps_standard": 1,
+     "crs": [
+      "COMPD_CS[\"GDA2020 / MGA zone 55 / AHD\",PROJCS[\"GDA2020 / MGA zone 55 / AHD\",GEOGCS[\"GDA202"
+     ],
+     "geo_keys": [
+      [
+       3072,
+       32767
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}
