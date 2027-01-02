@@ -1,0 +1,48 @@
+{
+ "tree_id": "NIBIO__plot_16-027",
+ "label": 7,
+ "plot_points": 5032355,
+ "slice_points": 241866,
+ "tree_points": 130614,
+ "height": 26.727285385131836,
+ "crown": 4.481479055674719,
+ "dbh_cm": 25.597072607936273,
+ "field_cm": 26.400000000000002,
+ "trunk_points": 87,
+ "arc": 280.0,
+ "slices": 5,
+ "spread_cm": 4.021196936136604,
+ "quality": "good",
+ "seeds_in_plot": 82,
+ "seed_voxels": 328,
+ "seeds_in_picture": 15,
+ "visit2": {
+  "turn_deg": 133.28971342923046,
+  "shift_m": 1.6577803584352337,
+  "trunks_in_visit_2": 83,
+  "trunks_that_fit": 82,
+  "best_other_place": 0,
+  "pairs": 82,
+  "gap_cm": 2.736771970353463,
+  "dbh_cm": [
+   22.49333312503904,
+   26.29700105624086
+  ],
+  "height": [
+   26.662431716918945,
+   26.733457565307617
+  ],
+  "crown": [
+   4.420801452917819,
+   4.447169024065402
+  ],
+  "trunk_points": [
+   39,
+   51
+  ],
+  "quality": [
+   "weak",
+   "weak"
+  ]
+ }
+}

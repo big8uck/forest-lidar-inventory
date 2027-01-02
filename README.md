@@ -89,6 +89,8 @@ The 11 % are groups of 30 trees that did not grow. With all alarms together, abo
 
 ![Detection rate against the size of the change](results/figures/change_detection_curves.png)
 
+**New here? Start with** [the project on one page](docs/OVERVIEW.md) · [one tree, step by step](docs/ONE_TREE.md) · [one burnt cell, step by step](docs/ONE_CELL.md) · [25 questions and answers](docs/QA.md)
+
 [**The story in plain words**](docs/STORY.md) · [Localisation report](results/localisation.md) · [Tree map (CSV)](results/tree_map.csv)
 
 ## The base: from drone scan to single trees

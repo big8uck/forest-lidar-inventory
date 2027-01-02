@@ -273,6 +273,8 @@ With dense scans, the trunk matching from the first part could follow single tre
 
 ## Questions people may ask
 
+More questions: [25 questions and answers](QA.md).
+
 **Is this post-fire data?** The drone scans are not: that forest is healthy. The plane scans at Eden are: one is from before the 2019–20 fires and one is from after them.
 
 **Did you track the growth of trees?** No. In the drone data, both "visits" are from one day. I measured how large a change must be before it can be seen.
