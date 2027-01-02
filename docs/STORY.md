@@ -1,6 +1,6 @@
 # The story of this project
 
-*A script for a talk of about ten minutes. Each part starts with the one sentence to remember. All numbers come from the reports in [`results/`](../results/).*
+*A script for a talk of about 15 minutes. Each part starts with the one sentence to remember. All numbers come from the reports in [`results/`](../results/).*
 
 ## In 60 seconds
 
@@ -15,7 +15,10 @@ In my test, the place was found with an error of about **4 cm**, and **137 of 13
 The honest limit: the trunk diameter of one tree can differ by **12 cm** between two scans when nothing changed. So yearly growth of one tree is not visible yet.
 In a test with **synthetic** changes, the program noticed 105 of 106 removed trees, but not 5 cm of growth in one tree.
 
-**My data is not from a burnt forest, and it has no real repeat visits.** I tested the method, not the recovery of a forest.
+Then I used the same rule on a **real fire**: first align, then measure the normal error, then report the change. Two plane scans near Eden, Australia, show the forest before and after Black Summer.
+In the most severely burnt places, canopy cover fell by **53 percentage points**, and the order agrees with the official fire map.
+
+**These are two separate data sets.** The drone scans show single trees, but no fire and no real repeat visits. The plane scans show a real fire, but only areas of 20 m, not single trees.
 
 ---
 
@@ -55,7 +58,9 @@ What I add is the full chain on one laptop, from raw points to the question "is 
 
 ## 3. The data
 
-> **The data fits the method, not the fire.**
+> **The drone data fits the method, not the fire.**
+
+This part is about the drone scans. The real fire comes in section 7, with other data.
 
 I used **FOR-instance** [8]: laser scans from drones in Norway, Czechia, Austria, New Zealand and Australia. People marked each tree by hand. It is free to use (CC BY 4.0).
 
@@ -160,31 +165,119 @@ An alarm means that the change is larger than the normal error between two visit
 
 **What this test cannot tell:** dead trees usually stay standing for some time. Real fire changes bark, colour and shape. Months between two scans add more differences.
 
-## 7. Where this can be used
+## 7. The real fire: Black Summer, Eden NSW
+
+> **Where the fire was stronger, more of the tree canopy is gone. And I could measure it.**
+
+**The 30-second version**
+
+*"Then I used the same logic on a real fire. I took two plane laser scans of a forest near Eden in Australia: one from 2018, before Black Summer, and one from 2022, after it.
+First I had to fix their positions, because they were more than a metre apart. Then I measured how much unburnt forest changes, and counted only larger changes.
+In the most severely burnt places, canopy cover fell by 53 percentage points. In places with low severity it fell by 4. That order agrees with the official fire map, which comes from satellites."*
+
+**What is the same as before, and what is not?**
+
+| | Drone scans (sections 3–6) | Plane scans at Eden |
+|---|---|---|
+| Landmark | Tree trunks | The shape of the ground |
+| What I compare | The same single trees | The same squares of 20 m × 20 m |
+| Normal error comes from | Two flights on one day | Forest that did not burn |
+| Change | Synthetic | **Real** |
+
+The 2018 scan has only about 1–2 laser points per m². At this density, trunks are not visible. So I did **not** use trunk matching here.
+The rule stayed the same: **align first, measure the normal error, then report only what is larger.**
+
+**Step 1: the two scans did not fit.** Australia changed its map system, and the two scans use different versions. I applied the official change.
+An offset of 1.1 to 1.8 metres was still there. Probably one scan has the wrong map system in its label.
+Hills do not move, so I used the shape of the ground to remove the offset. Ground heights on flat, unburnt land then agreed to about 5 cm.
+
+**Step 2: what is normal?** Unburnt forest also changes: it grows, and the two scanners differ. I measured this in square A and subtracted it.
+Then I tested the limits on other unburnt forest, in square B. At most 5.3 % of the cells gave a false alarm for one measure. My rule allowed 10 %.
+
+**Step 3: compare with the fire map.** I wrote the rules down and committed them before I calculated any change.
+
+| Fire severity | Cells | Canopy cover | Canopy height | Plants 0.5–4 m |
+|---|---:|---:|---:|---:|
+| Unburnt | 1,941 | 0 points | 0.0 m | 0 points |
+| Low | 2,208 | −4 | −0.3 m (not clear) | +6 |
+| Moderate | 1,115 | −18 | −1.3 m | +5 |
+| High | 1,622 | −34 | −3.5 m | +28 |
+| Extreme | 697 | **−53** | **−4.2 m** | **+34** |
+
+*Mean change from 2018 to 2022, compared with unburnt forest. "Points" are percentage points: from 80 % to 60 % is −20 points.*
+
+![Severity map and change in canopy cover](../results/fire/change_maps.png)
+
+| Square (1 km²) | Mean change in canopy cover | Cells with a clear loss |
+|---|---:|---:|
+| A (mostly unburnt, holds the control cells) | −1 point | 5 % |
+| B (mostly low severity) | −3 | 8 % |
+| C (mostly moderate and high) | −21 | 68 % |
+| D (mostly high and extreme) | −42 | 96 % |
+
+![Change by severity class](../results/fire/change_by_severity.png)
+
+**What I learned**
+
+- **Canopy cover shows the fire best.** Height is a weaker sign, because a dead tree can keep its height when the leaves are gone.
+- **The tree layer got thinner, and the layer near the ground got fuller.** After strong fire, plants between 0.5 and 4 m gained about 30 points. This fits regrowth, and it can be fuel for a next fire.
+- **Check the position first.** The label on the data was not enough.
+
+**What I must say with it**
+
+- The second scan is about 2.5 years after the fire. I see damage and regrowth together, not the damage of the first day.
+- The 2018 scan is sparse, so I can describe areas of 20 m, not trees.
+- The unburnt forest that I compare with is young. Much of it was harvested in 1982 and 1998. Young forest grows faster.
+- Where a 2018 flight line ends, thin false lines are visible in squares A and B. They touch few cells. I left them in and reported them.
+- 92 % of the extreme cells are in one square, D. Four squares are not all of Australia.
+
+### Five questions an interviewer may ask
+
+**1. How do you know that the fire caused this, and not growth or the other scanner?**
+I compared with unburnt forest close by, seen by the same two scans, and subtracted its change. The loss also becomes larger with each step on the severity map, also inside single squares.
+No harvest is on record there between the scans, but that record is incomplete. So the evidence is strong, but it is not proof for each single cell.
+
+**2. The two scans were more than a metre apart. How did you notice, and what did you do?**
+I compared the shape of the ground in both scans before I compared any trees. The official change of the map system did not make them fit.
+I calculated one shift for each flight line and tested it on ground points that I had not used. Four of the five lines were stable, on average within about 10 cm.
+Line 14 was not stable. I left out the cells where it matters, and the result stayed almost the same.
+
+**3. Why cells of 20 m, and not single trees?**
+The 2018 scan has too few points. I also thinned both scans to the same number of laser pulses, because a denser scan could look like "more forest". A 20 m cell then has 160 pulses, which is enough for stable values.
+
+**4. Is the forest recovering?**
+The low plants came back strongly after high and extreme fire. The tree canopy was still much thinner after 2.5 years.
+I have no scan from right after the fire, so I cannot say how much of the loss has already grown back.
+
+**5. What would you do next, with more money or data?**
+I would want a dense scan soon after the fire and another one every few years, with the same scanner settings. I would also add more control places with forest of the same age, and field plots.
+With dense scans, the trunk matching from the first part could follow single trees.
+
+## 8. Where this can be used
 
 > **The idea is general: use fixed objects as landmarks, and know your error before you report a change.**
 
-- **After a fire:** go back to the same trees. Which ones are gone? Which crowns lost almost all leaves? (Tested with synthetic changes only, not on burnt forest.)
+- **After a fire:** go back to the same trees. Which ones are gone? Which crowns lost almost all leaves? (For single trees, tested with synthetic changes only. For areas of 20 m, tested on a real fire.)
 - **Fuel checks:** compare the same small areas before and after a planned burn.
 - **Forest owners and carbon projects:** follow groups of trees over several years.
 - **Inspection of built things:** poles, signs and beams along a route can be landmarks in the same way. The same rule holds for wear: first measure the error, then report the change.
 
-## 8. Next steps
+## 9. Next steps
 
 1. **Real repeat scans.** LiPheStream is a free dataset: 458 trees in Finland, scanned 103 times in 18 months [10]. The trunks are visible, but the scanner stood on a tower and saw each tree from one side only. So the trunk diameter will be harder to measure.
 2. **Better diameters.** More laser points per trunk, and a check that refuses impossible circles. This is the weakest step today.
-3. **Burnt forest in Australia.** Black bark, missing crowns and new shoots can confuse the program. It must be tested there before anyone uses it there.
+3. **Single trees in burnt forest.** The Eden scans show areas only. Black bark, missing crowns and new shoots can confuse the tree program. It must be tested with dense scans of burnt forest before anyone uses it there.
 4. **Larger maps and planted rows.** Regular rows look the same in many places. That is the hardest case for this method.
 
 ---
 
 ## Questions people may ask
 
-**Is this post-fire data?** No. The forest is healthy. The fire is the reason for the work, not the content of the data.
+**Is this post-fire data?** The drone scans are not: that forest is healthy. The plane scans at Eden are: one is from before the 2019–20 fires and one is from after them.
 
-**Did you track growth?** No. Both "visits" are from one day. I measured how large a change must be before it can be seen.
+**Did you track the growth of trees?** No. In the drone data, both "visits" are from one day. I measured how large a change must be before it can be seen.
 
-**Did you detect real changes?** No. I made the changes in the data myself. This shows which changes are large enough to see. It does not show how well this works after a real fire.
+**Did you detect real changes?** Yes for areas, no for single trees. At Eden I measured real change in cells of 20 m. For single trees I made the changes in the data myself. That test shows which changes are large enough to see.
 
 **Why not simply use better GPS?** You can, if you have a survey receiver and 15 minutes per point. Trunk matching needs no extra device and no waiting. They also work well together: GPS gives the area, the trunks give the exact tree.
 
@@ -225,4 +318,8 @@ An alarm means that the change is larger than the normal error between two visit
 10. [LiPheStream](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11589874/), Scientific Data 2024.
 11. Lopatin et al. 2025, [Integrating pre-harvest UAV scans to enhance harvester tree localization accuracy](https://doi.org/10.5194/isprs-annals-X-2-W2-2025-117-2025) ([open copy](https://jukuri.luke.fi/bitstreams/89dfb3a5-90f5-435d-aaa3-86c9d9ed18f5/download)). The 2–5 m range is in its introduction, where it cites Kaartinen et al. 2015.
 
-My own numbers: [localisation and repeat visits](../results/localisation.md) · [synthetic changes](../results/change_detection.md) · [PTv3 test](../results/dl_final_test.md).
+My own numbers: [localisation and repeat visits](../results/localisation.md) · [synthetic changes](../results/change_detection.md) · [PTv3 test](../results/dl_final_test.md) · [real fire](../results/fire/change.md).
+
+**Data for section 7:** laser scans from NSW Spatial Services (2018) and the NSW Natural Resources Commission (2022), from [ELVIS](https://elevation.fsdf.org.au), CC BY.
+Fire severity from [FESM 2019–20](https://data.nsw.gov.au/data/dataset/fire-extent-and-severity-mapping-fesm-2019-20), State of NSW, CC BY.
+Harvest history from [Forestry Corporation of NSW](https://services2.arcgis.com/iCBB4zKDwkw2iwDD/arcgis/rest/services/HFDHarvestHistory/FeatureServer), cited and not copied.

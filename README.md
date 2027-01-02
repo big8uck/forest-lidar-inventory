@@ -18,7 +18,55 @@ Under the trees, a quick satellite position can be wrong by metres. So this proj
 
 The GPS error is simulated. The 2–5 m range is reported in the literature for GNSS under dense canopy ([Lopatin et al. 2025](https://doi.org/10.5194/isprs-annals-X-2-W2-2025-117-2025), citing Kaartinen et al. 2015).
 
-**What this is not:** the data is healthy forest, **not post-fire data**, and it has **no real repeat visits**. The two "visits" are flights of the same day.
+**What this table is not:** these drone scans show healthy forest, **not post-fire forest**, and there are **no real repeat visits**. The two "visits" are flights of the same day.
+A real fire is in the next section, with other data and for areas, not for single trees.
+
+## Real post-fire change: Black Summer, Eden NSW
+
+**Real data, real fire.** Two plane laser scans of the same forest near Eden, Australia: March 2018 (before the 2019–20 fires) and August 2022 (after).
+The logic is the same as above: **first put the two scans on top of each other, then measure the normal error, then report only larger changes.**
+One part is different: the 2018 scan is too sparse to see trunks. So the ground is the landmark here, and I compare cells of 20 m, not single trees.
+
+**The stronger the fire on the official severity map, the more tree canopy is gone.** Rank correlation −0.80 (−1 would be a perfect order).
+The severity map comes from satellite images, so it is a separate check. The [rules](results/fire/rules.md) were committed before any change was calculated.
+
+![Severity map and change in canopy cover in four squares](results/fire/change_maps.png)
+
+| Fire severity | Cells | Canopy cover | Canopy height | Plants 0.5–4 m |
+|---|---:|---:|---:|---:|
+| Unburnt | 1,941 | 0 points | 0.0 m | 0 points |
+| Low | 2,208 | −4 | −0.3 m (not clear) | +6 |
+| Moderate | 1,115 | −18 | −1.3 m | +5 |
+| High | 1,622 | −34 | −3.5 m | +28 |
+| Extreme | 697 | **−53** | **−4.2 m** | **+34** |
+
+*Mean change from 2018 to 2022, after subtracting the normal change of unburnt forest. Points = percentage points.
+Canopy cover = share of laser pulses whose first echo is higher than 4 m. The fuller low layer fits regrowth, but does not prove it.*
+
+![Change by severity class](results/fire/change_by_severity.png)
+
+| Square (1 km²) | Main severity | Mean change in canopy cover | Cells with a loss above the noise |
+|---|---|---:|---:|
+| A (holds the control cells) | Unburnt | −1 point | 5 % |
+| B | Low | −3 | 8 % |
+| C | Moderate and high | −21 | 68 % |
+| D | High and extreme | **−42** | **96 %** |
+
+**Alignment:** the two scans did not fit, although I used the official change between their map systems. An offset of 1.1–1.8 m was left.
+Probably one scan has a wrong map-system label. I removed the offset with the shape of the ground. Ground heights on flat, unburnt land then agree to **about 5 cm**.
+
+**Noise test:** the limits come from unburnt cells in square A. In 360 other unburnt cells, in square B, at most 5.3 % were outside them (allowed: 10 %).
+
+**Limits**
+
+- The second scan is about **2.5 years after the fire**. Damage and regrowth are mixed.
+- The 2018 scan is **sparse** (about 1–2 points per m²). The result is for 20 m cells: no single trees, no trunks, no fuel weight.
+- The **control forest is young**. Most of it grew back after harvests in 1982 and 1998, so its normal growth may not fit the older forest.
+- **Scan-edge errors:** where a 2018 flight line ends, thin blue lines are visible in A and B. I found them after the calculation and did not remove them.
+- **92 % of the extreme cells are in square D.** Four squares near Eden do not speak for all forests.
+- The test was not fully blind: the raw files had already hinted at fewer tall and more low plants in C and D.
+
+[Full report](results/fire/change.md) · [Alignment and preparation](results/fire/preparation.md) · [Data check](results/fire/data_check.md)
 
 ### What changes we can and can't detect (synthetic test)
 
@@ -170,15 +218,16 @@ Steps 6–9 use the PTv3 classes (see above), because PTv3 was better on validat
 - **It can cut one tree into parts.** In one Norwegian plot, all 24 false trees of the Random Forest pipeline were pieces of real trees. With PTv3, this plot has 6 false trees.
 - **The Austrian field DBH does not fit the scan.** It is about 1.65 times the scanned trunk, also for very clear circles. I report this plot separately and did not correct it.
 - **Heights have no field check.** The dataset has none, so heights are compared with the hand-labelled trees only.
-- **Repeat visits were only simulated** with flights of one day, in two Norwegian plots. Real growth, seasons, other scanners and burnt trees were not tested.
-- **The change test is synthetic.** I removed or moved points. A real fire changes a forest in more ways.
+- **Repeat visits were only simulated** with flights of one day, in two Norwegian plots. Real growth, seasons, other scanners and single burnt trees were not tested.
+- **The change test for single trees is synthetic.** I removed or moved points. The real fire data from Eden only shows change in 20 m cells.
 - One training run and one random seed for each model. PTv3 was not trained without laser intensity, because of the GPU time.
 
 ## Reports
 
 [Data](results/data_summary.md) · [Classes](results/segmentation.md) · [Tree finding](results/tree_segmentation.md) · [Measurements](results/measurements.md) ·
 [New regions](results/cross_region.md) · [Test rules](results/final_test_rules.md) · [**Final test**](results/final_test.md) ·
-[**Localisation and repeat visits**](results/localisation.md) · [Change rules](results/change_rules.md) · [**Synthetic changes**](results/change_detection.md) · [PTv3 validation](results/dl_comparison.md) · [PTv3 test rules](results/dl_final_test_rules.md) · [**PTv3 test**](results/dl_final_test.md)
+[**Localisation and repeat visits**](results/localisation.md) · [Change rules](results/change_rules.md) · [**Synthetic changes**](results/change_detection.md) · [PTv3 validation](results/dl_comparison.md) · [PTv3 test rules](results/dl_final_test_rules.md) · [**PTv3 test**](results/dl_final_test.md) ·
+[Fire: data check](results/fire/data_check.md) · [Fire: rules](results/fire/rules.md) · [Fire: preparation](results/fire/preparation.md) · [**Fire: real change**](results/fire/change.md)
 
 ## Run it
 
@@ -224,11 +273,17 @@ for s in treemap revisit localise repeat report_localisation; do .venv/bin/pytho
 .venv/bin/python src/change.py all && .venv/bin/python src/change_eval.py score && .venv/bin/python src/report_change.py
 ```
 
+**Real post-fire change** (separate data and code in [src/fire/](src/fire/)): order the 19 files as in the [data check](results/fire/data_check.md) and put them in `data/fire/raw/`.
+Then run the commands at the end of [preparation.md](results/fire/preparation.md) and [change.md](results/fire/change.md).
+
 The PTv3 test is `predict_dl.py` and `final_test_dl.py` with `test`, then `src/report_final_dl.py`. It also runs only once: it stops if `results/dl_final_test.json` exists.
 It uses the test files that `src/final_test.py test` prepared.
 
 ## Credits
 
-- **Data:** FOR-instance, Puliti et al. 2023 ([arXiv:2309.01279](https://arxiv.org/abs/2309.01279)), [Zenodo](https://zenodo.org/records/8287792), CC BY 4.0. The data is not in this repository. The figures and tables here are made from it.
+- **Data:** FOR-instance, Puliti et al. 2023 ([arXiv:2309.01279](https://arxiv.org/abs/2309.01279)), [Zenodo](https://zenodo.org/records/8287792), CC BY 4.0. The data is not in this repository. The figures and tables are made from it, except in the Eden section.
+- **Eden laser scans:** NSW Spatial Services (2018) and NSW Natural Resources Commission (2022), from [ELVIS](https://elevation.fsdf.org.au), CC BY. Changed by this project: moved, thinned and averaged over cells. Not in this repository.
+- **Fire severity:** [FESM 2019–20](https://data.nsw.gov.au/data/dataset/fire-extent-and-severity-mapping-fesm-2019-20), State of NSW, CC BY. Changed by this project: averaged to 20 m cells.
+- **Harvest history:** [Forestry Corporation of NSW](https://services2.arcgis.com/iCBB4zKDwkw2iwDD/arcgis/rest/services/HFDHarvestHistory/FeatureServer). Cited only. I found no licence, so its records are not copied here.
 - **PTv3:** Wu et al. 2024 ([arXiv:2312.10035](https://arxiv.org/abs/2312.10035)). The package `point-transformer-v3` is CC BY-NC 4.0 and is not in this repository.
 - **Code:** MIT licence. Parts are adapted from an earlier project of mine.
