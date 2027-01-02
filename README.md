@@ -19,13 +19,13 @@ Under the trees, a quick satellite position can be wrong by metres. So this proj
 The GPS error is simulated. The 2–5 m range is reported in the literature for GNSS under dense canopy ([Lopatin et al. 2025](https://doi.org/10.5194/isprs-annals-X-2-W2-2025-117-2025), citing Kaartinen et al. 2015).
 
 **What this table is not:** these drone scans show healthy forest, **not post-fire forest**, and there are **no real repeat visits**. The two "visits" are flights of the same day.
-A real fire is in the next section, with other data and for areas, not for single trees.
+A real fire, and the same trees after 4.4 years, are in the next section, with other data.
 
 ## Real post-fire change: Black Summer, Eden NSW
 
 **Real data, real fire.** Two plane laser scans of the same forest near Eden, Australia: March 2018 (before the 2019–20 fires) and August 2022 (after).
 The logic is the same as above: **first put the two scans on top of each other, then measure the normal error, then report only larger changes.**
-One part is different: the 2018 scan is too sparse to see trunks. So the ground is the landmark here, and I compare cells of 20 m, not single trees.
+One part is different: the 2018 scan is too sparse to see trunks. So the ground is the first landmark here. I compare cells of 20 m, and then [single tree tops](#the-same-trees-44-years-later).
 
 **The stronger the fire on the official severity map, the more tree canopy is gone.** Rank correlation −0.80 (−1 would be a perfect order).
 The severity map comes from satellite images, so it is a separate check. The [rules](results/fire/rules.md) were committed before any change was calculated.
@@ -60,13 +60,39 @@ Probably one scan has a wrong map-system label. I removed the offset with the sh
 **Limits**
 
 - The second scan is about **2.5 years after the fire**. Damage and regrowth are mixed.
-- The 2018 scan is **sparse** (about 1–2 points per m²). The result is for 20 m cells: no single trees, no trunks, no fuel weight.
+- The 2018 scan is **sparse** (about 1–2 points per m²). This result is for 20 m cells: no trunks and no fuel weight.
 - The **control forest is young**. Most of it grew back after harvests in 1982 and 1998, so its normal growth may not fit the older forest.
 - **Scan-edge errors:** where a 2018 flight line ends, thin blue lines are visible in A and B. I found them after the calculation and did not remove them.
 - **92 % of the extreme cells are in square D.** Four squares near Eden do not speak for all forests.
 - The test was not fully blind: the raw files had already hinted at fewer tall and more low plants in C and D.
 
 [Full report](results/fire/change.md) · [Alignment and preparation](results/fire/preparation.md) · [Data check](results/fire/data_check.md)
+
+### The same trees, 4.4 years later
+
+Then I asked the harder question: can I find **the same single trees** in both scans? Trunks are not visible in 2018, but tree tops are.
+So the tops became the landmarks. The program matches the pattern of the tops, pairs each 2018 top with a 2022 top within 1.5 m, and compares the heights.
+
+- **About 5,400 trees found again** in one run over four squares. In unburnt forest this is 37 % of the tops. Two copies of the *same* scan repeat only 41 %, so the thin scan is the limit, not the years.
+- **Unburnt trees grew 0.9 m in 4.4 years** (about 0.2 m per year). A second unburnt place gives 1.1 m.
+- **Shorter trees grew faster:** 1.9 m for trees of 10–15 m, and 0.2 m above 40 m. Two checks against a known statistical trap passed.
+- **After strong fire, the trees found again are shorter.**
+
+| Fire severity | Crown gone | Height change of the trees found again |
+|---|---:|---:|
+| Unburnt | 1 % | **+1.0 m** |
+| Low | 3 % | +0.8 m |
+| Moderate | 6 % | +0.5 m |
+| High | 8 % | −0.6 m |
+| Extreme | 6 % | **−1.1 m** |
+
+![Height change against the first height, unburnt forest](results/fire/tracking_growth.png)
+
+**Limits:** only larger canopy trees are found. One single tree must change by 1.0 m (in unburnt forest) before it is more than noise, so growth is a result for groups of trees.
+"The same tree" means a top at the same place: up to 10 % of the pairs are wrong in unburnt forest, and up to 26 % after extreme fire. There are no field heights.
+The two scanners differ, so part of the growth may not be real. The [rules](results/fire/tracking_rules.md) were committed first.
+
+[Full report](results/fire/tracking.md) · [One tracked tree, step by step](docs/ONE_TRACKED_TREE.md)
 
 ### What changes we can and can't detect (synthetic test)
 
@@ -89,7 +115,7 @@ The 11 % are groups of 30 trees that did not grow. With all alarms together, abo
 
 ![Detection rate against the size of the change](results/figures/change_detection_curves.png)
 
-**New here? Start with** [the project on one page](docs/OVERVIEW.md) · [one tree, step by step](docs/ONE_TREE.md) · [one burnt cell, step by step](docs/ONE_CELL.md) · [25 questions and answers](docs/QA.md)
+**New here? Start with** [the project on one page](docs/OVERVIEW.md) · [one tree, step by step](docs/ONE_TREE.md) · [one burnt cell, step by step](docs/ONE_CELL.md) · [one tree after 4.4 years](docs/ONE_TRACKED_TREE.md) · [25 questions and answers](docs/QA.md)
 
 [**The story in plain words**](docs/STORY.md) · [Localisation report](results/localisation.md) · [Tree map (CSV)](results/tree_map.csv)
 
@@ -221,7 +247,7 @@ Steps 6–9 use the PTv3 classes (see above), because PTv3 was better on validat
 - **The Austrian field DBH does not fit the scan.** It is about 1.65 times the scanned trunk, also for very clear circles. I report this plot separately and did not correct it.
 - **Heights have no field check.** The dataset has none, so heights are compared with the hand-labelled trees only.
 - **Repeat visits were only simulated** with flights of one day, in two Norwegian plots. Real growth, seasons, other scanners and single burnt trees were not tested.
-- **The change test for single trees is synthetic.** I removed or moved points. The real fire data from Eden only shows change in 20 m cells.
+- **The change test for single trees is synthetic.** I removed or moved points. The real data from Eden shows cells of 20 m and the tops of larger trees, but no trunks.
 - One training run and one random seed for each model. PTv3 was not trained without laser intensity, because of the GPU time.
 
 ## Reports
@@ -229,7 +255,7 @@ Steps 6–9 use the PTv3 classes (see above), because PTv3 was better on validat
 [Data](results/data_summary.md) · [Classes](results/segmentation.md) · [Tree finding](results/tree_segmentation.md) · [Measurements](results/measurements.md) ·
 [New regions](results/cross_region.md) · [Test rules](results/final_test_rules.md) · [**Final test**](results/final_test.md) ·
 [**Localisation and repeat visits**](results/localisation.md) · [Change rules](results/change_rules.md) · [**Synthetic changes**](results/change_detection.md) · [PTv3 validation](results/dl_comparison.md) · [PTv3 test rules](results/dl_final_test_rules.md) · [**PTv3 test**](results/dl_final_test.md) ·
-[Fire: data check](results/fire/data_check.md) · [Fire: rules](results/fire/rules.md) · [Fire: preparation](results/fire/preparation.md) · [**Fire: real change**](results/fire/change.md)
+[Fire: data check](results/fire/data_check.md) · [Fire: rules](results/fire/rules.md) · [Fire: preparation](results/fire/preparation.md) · [**Fire: real change**](results/fire/change.md) · [Fire: tracking rules](results/fire/tracking_rules.md) · [**Fire: the same trees**](results/fire/tracking.md)
 
 ## Run it
 
@@ -276,7 +302,7 @@ for s in treemap revisit localise repeat report_localisation; do .venv/bin/pytho
 ```
 
 **Real post-fire change** (separate data and code in [src/fire/](src/fire/)): order the 19 files as in the [data check](results/fire/data_check.md) and put them in `data/fire/raw/`.
-Then run the commands at the end of [preparation.md](results/fire/preparation.md) and [change.md](results/fire/change.md).
+Then run the commands at the end of [preparation.md](results/fire/preparation.md), [change.md](results/fire/change.md) and [tracking.md](results/fire/tracking.md).
 
 The PTv3 test is `predict_dl.py` and `final_test_dl.py` with `test`, then `src/report_final_dl.py`. It also runs only once: it stops if `results/dl_final_test.json` exists.
 It uses the test files that `src/final_test.py test` prepared.

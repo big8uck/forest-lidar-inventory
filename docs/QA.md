@@ -5,7 +5,7 @@ Short answers to say aloud. Each answer names the file to look at. Words are exp
 ## The project
 
 **1. What is this project, in short?**
-I find single trees in drone laser scans, measure them, and find the same trees again in a second scan. I also measured real forest change after the Black Summer fire, with two plane scans from Eden in Australia. In both parts, I report a change only when it is larger than the normal error.
+I find single trees in drone laser scans, measure them, and find the same trees again in a second scan. With two plane scans from Eden in Australia, I also measured real change after the Black Summer fire and found the same tree tops again after 4.4 years. In both parts, I report a change only when it is larger than the normal error.
 → [OVERVIEW.md](OVERVIEW.md)
 
 **2. Why must it be the same trees or the same place?**
@@ -17,7 +17,7 @@ The neural network design, the Random Forest and the basic circle and path metho
 → [README.md](../README.md), "How it works" and "Credits"
 
 **4. Why did you use two different data sets?**
-The drone scans are dense and people marked each tree by hand, so I can check my results. But they show no fire. The Eden scans show a real fire, but the 2018 scan is too sparse for single trees.
+The drone scans are dense and people marked each tree by hand, so I can check my results. But they show no fire. The Eden scans show a real fire, but the 2018 scan is so sparse that it shows no trunks, only the tops of larger trees.
 → [data summary](../results/data_summary.md), [fire data check](../results/fire/data_check.md)
 
 ## The methods
@@ -71,8 +71,8 @@ The trunk diameter. The typical error on the test plots is 2.3 cm, but a few com
 → [PTv3 test](../results/dl_final_test.md)
 
 **16. Can you measure how much a tree grew?**
-Not for one tree and one year. Eucalypts grow about 0.2 to 0.6 cm per year on average, and my limit for one tree is 12 cm. For groups of 50 trees I estimate 3 to 19 years, and I did not test this over years.
-→ [STORY.md](STORY.md), section 5
+For the trunk: not for one tree and one year, because eucalypts grow about 0.2 to 0.6 cm per year and my limit is 12 cm. For the height: yes for groups, because unburnt trees at Eden grew about 0.9 m in 4.4 years. Part of that may come from the two different scanners, so the differences between groups are safer than the rate.
+→ [STORY.md](STORY.md), sections 5 and 8
 
 **17. How do you know that the fire caused the change at Eden?**
 I subtracted the change of unburnt forest nearby, seen by the same two scans, and the loss gets larger with each step of fire severity. No harvest is on record there between the scans. But the unburnt forest is young and the harvest record is incomplete, so this is strong evidence and not proof for each cell.
@@ -92,9 +92,9 @@ You can, with a survey receiver and 15 minutes or more at each point. Fast and c
 I tested that standard method too. On the test plots it reached F1 0.56, and the trunk method with the same labels reached 0.73. A height map sees only the top surface, so it misses small trees below large ones.
 → [final test](../results/final_test.md)
 
-**21. Why did you not follow single trees at Eden?**
-The 2018 scan has only about 1–2 points per square metre, so trunks are not visible. I chose cells of 20 metres, because each cell then has enough laser pulses for a stable value. I will not claim single trees from data that cannot show them.
-→ [data check](../results/fire/data_check.md), [ONE_CELL.md](ONE_CELL.md)
+**21. Could you follow single trees at Eden?**
+Yes, but only the tops of larger trees, because trunks are not visible at 1–2 points per square metre. I found 37 % of the tops again in unburnt forest, and two copies of the same scan repeat only 41 %. Those trees grew about 0.9 m in 4.4 years, but one single tree needs 1.0 m before it is more than noise.
+→ [tracking report](../results/fire/tracking.md), [ONE_TRACKED_TREE.md](ONE_TRACKED_TREE.md)
 
 **22. Why use laser scans, when satellites already map fire severity?**
 Satellite images mostly show the forest from above, as colour. The laser also measures height and sees plants below the crowns, so I can separate lost canopy from new low plants. I use the satellite map as a separate check, not as my own result.
