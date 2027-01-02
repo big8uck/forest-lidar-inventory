@@ -1,0 +1,209 @@
+{
+ "splits": 10,
+ "lines": {
+  "10": {
+   "points": 269468,
+   "blocks": 100,
+   "squares": [
+    "D"
+   ],
+   "committed_shift": [
+    0.308,
+    1.032
+   ],
+   "random_points": {
+    "shift_sd_east_north": [
+     0.001,
+     0.002
+    ],
+    "gap_between_halves_mean_max": [
+     0.004,
+     0.007
+    ],
+    "test_half_spread_before_after": [
+     0.196,
+     0.107
+    ]
+   },
+   "blocks_100m": {
+    "shift_sd_east_north": [
+     0.019,
+     0.024
+    ],
+    "gap_between_halves_mean_max": [
+     0.055,
+     0.085
+    ],
+    "test_half_spread_before_after": [
+     0.198,
+     0.107
+    ]
+   }
+  },
+  "11": {
+   "points": 258995,
+   "blocks": 41,
+   "squares": [
+    "B",
+    "D"
+   ],
+   "committed_shift": [
+    0.31,
+    1.725
+   ],
+   "random_points": {
+    "shift_sd_east_north": [
+     0.002,
+     0.001
+    ],
+    "gap_between_halves_mean_max": [
+     0.004,
+     0.008
+    ],
+    "test_half_spread_before_after": [
+     0.461,
+     0.135
+    ]
+   },
+   "blocks_100m": {
+    "shift_sd_east_north": [
+     0.027,
+     0.043
+    ],
+    "gap_between_halves_mean_max": [
+     0.087,
+     0.153
+    ],
+    "test_half_spread_before_after": [
+     0.426,
+     0.134
+    ]
+   }
+  },
+  "12": {
+   "points": 422854,
+   "blocks": 150,
+   "squares": [
+    "A",
+    "B"
+   ],
+   "committed_shift": [
+    0.279,
+    1.03
+   ],
+   "random_points": {
+    "shift_sd_east_north": [
+     0.001,
+     0.001
+    ],
+    "gap_between_halves_mean_max": [
+     0.002,
+     0.003
+    ],
+    "test_half_spread_before_after": [
+     0.251,
+     0.09
+    ]
+   },
+   "blocks_100m": {
+    "shift_sd_east_north": [
+     0.012,
+     0.009
+    ],
+    "gap_between_halves_mean_max": [
+     0.028,
+     0.054
+    ],
+    "test_half_spread_before_after": [
+     0.247,
+     0.09
+    ]
+   }
+  },
+  "13": {
+   "points": 482641,
+   "blocks": 162,
+   "squares": [
+    "A",
+    "C"
+   ],
+   "committed_shift": [
+    0.376,
+    1.686
+   ],
+   "random_points": {
+    "shift_sd_east_north": [
+     0.001,
+     0.001
+    ],
+    "gap_between_halves_mean_max": [
+     0.003,
+     0.004
+    ],
+    "test_half_spread_before_after": [
+     0.274,
+     0.091
+    ]
+   },
+   "blocks_100m": {
+    "shift_sd_east_north": [
+     0.01,
+     0.015
+    ],
+    "gap_between_halves_mean_max": [
+     0.031,
+     0.059
+    ],
+    "test_half_spread_before_after": [
+     0.271,
+     0.091
+    ]
+   }
+  },
+  "14": {
+   "points": 191083,
+   "blocks": 40,
+   "squares": [
+    "C"
+   ],
+   "committed_shift": [
+    0.908,
+    1.119
+   ],
+   "random_points": {
+    "shift_sd_east_north": [
+     0.007,
+     0.005
+    ],
+    "gap_between_halves_mean_max": [
+     0.015,
+     0.027
+    ],
+    "test_half_spread_before_after": [
+     0.272,
+     0.199
+    ]
+   },
+   "blocks_100m": {
+    "shift_sd_east_north": [
+     0.357,
+     0.102
+    ],
+    "gap_between_halves_mean_max": [
+     0.653,
+     0.928
+    ],
+    "test_half_spread_before_after": [
+     0.284,
+     0.218
+    ]
+   }
+  }
+ },
+ "height": {
+  "points": 28587,
+  "blocks": 99,
+  "rest_in_test_half_sd": 0.0071,
+  "rest_in_test_half_largest": 0.0122
+ }
+}
