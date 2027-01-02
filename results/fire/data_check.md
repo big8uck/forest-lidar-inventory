@@ -42,7 +42,7 @@ A scan of Eden from 18 October 2023 (10 points per m²) overlaps the 2013 scans,
 | Stated error | Eden 2011 scan: ±0.3 m height, ±0.8 m position (95 %) | 0.1 m height, 0.3 m position (1 sigma) |
 | Licence | Creative Commons Attribution | Creative Commons Attribution |
 
-GDA94 and GDA2020 differ by about 1.8 m on the ground. We must correct this before we compare the scans.
+GDA94 and GDA2020 differ by 1.49 m at Eden (often quoted for all of Australia: about 1.8 m). We must correct this before we compare the scans.
 
 ### How to download
 
@@ -171,13 +171,12 @@ One laser pulse can give several points, for example one on a leaf and one on th
 - **Classes:** both scans have ground, low, medium and high plants. Nobody has told us that both used the same rules, so we must
   calculate heights in the same way for both scans.
 - **Dates:** the time stamps of 2022 show 1 August 2022, as stated.
-- **Map system:** the files state GDA94 (2018) and GDA2020 (2022), both MGA zone 55, as expected.
+- **Map system:** the files state GDA94 (2018) and GDA2020 (2022), both MGA zone 55. Step B2 found that these labels probably do not fit: see [preparation.md](preparation.md).
+- **Harvest and ground heights** are also checked there.
 
 **Still not verified**
 
-- The harvest history. NSW harvest maps were not checked.
 - The accuracy of the severity map.
-- The height difference between the scans on bare ground.
 - The severity map shows no other fire in the years 2016–19 and 2020–23 in the area of squares A to D. Square E was not checked for this.
 
 ## Sources

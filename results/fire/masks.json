@@ -1,0 +1,90 @@
+{
+ "A": {
+  "cells": 2500,
+  "harvest_2018_to_2022": 0,
+  "cleared_corner": 280,
+  "edge": 196,
+  "usable": 2057,
+  "usable_by_class": {
+   "unburnt": 1574,
+   "low": 372,
+   "moderate": 13,
+   "high": 0,
+   "extreme": 0
+  },
+  "usable_mixed": 98,
+  "other_fire_years_percent_burnt": {
+   "2017-18": 0.0,
+   "2018-19": 0.0,
+   "2020-21": 0.0,
+   "2021-22": 0.0,
+   "2022-23": 0.0
+  }
+ },
+ "B": {
+  "cells": 2500,
+  "harvest_2018_to_2022": 0,
+  "cleared_corner": 0,
+  "edge": 196,
+  "usable": 2304,
+  "usable_by_class": {
+   "unburnt": 360,
+   "low": 1652,
+   "moderate": 100,
+   "high": 0,
+   "extreme": 0
+  },
+  "usable_mixed": 192,
+  "other_fire_years_percent_burnt": {
+   "2017-18": 0.0,
+   "2018-19": 0.0,
+   "2020-21": 0.0,
+   "2021-22": 0.0,
+   "2022-23": 0.0
+  }
+ },
+ "C": {
+  "cells": 2500,
+  "harvest_2018_to_2022": 0,
+  "cleared_corner": 0,
+  "edge": 196,
+  "usable": 2304,
+  "usable_by_class": {
+   "unburnt": 7,
+   "low": 180,
+   "moderate": 856,
+   "high": 524,
+   "extreme": 53
+  },
+  "usable_mixed": 684,
+  "other_fire_years_percent_burnt": {
+   "2017-18": 0.0,
+   "2018-19": 0.0,
+   "2020-21": 0.0,
+   "2021-22": 0.0,
+   "2022-23": 0.0
+  }
+ },
+ "D": {
+  "cells": 2500,
+  "harvest_2018_to_2022": 0,
+  "cleared_corner": 0,
+  "edge": 196,
+  "usable": 2304,
+  "usable_by_class": {
+   "unburnt": 0,
+   "low": 14,
+   "moderate": 157,
+   "high": 1105,
+   "extreme": 644
+  },
+  "usable_mixed": 384,
+  "other_fire_years_percent_burnt": {
+   "2017-18": 0.0,
+   "2018-19": 0.0,
+   "2020-21": 0.0,
+   "2021-22": 0.0,
+   "2022-23": 0.0
+  }
+ }
+}
