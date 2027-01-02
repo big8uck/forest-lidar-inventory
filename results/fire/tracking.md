@@ -9,6 +9,7 @@ One tree, step by step: [ONE_TRACKED_TREE.md](../../docs/ONE_TRACKED_TREE.md).
 - **Yes, single trees can be found again, but not all of them.** One run finds about 5,427 trees again in the four squares. In unburnt forest that is 37 % of the 2018 tops.
   The limit is the thin scan, not the years: two copies of the *same* scan repeat only 41 %.
 - **Trees in unburnt forest grew about 0.9 m in 4.4 years**, or 0.22 m per year. A second unburnt place gives 1.1 m.
+  At a stand age of about 35 years this is close to a growth report for the Eden forests. At about 20 years our trees grew more slowly than the report says.
 - **Shorter trees grew faster:** 1.9 m for trees of 10–15 m, and 0.2 m for trees above 40 m.
 - **After a strong fire, the trees that we found again are shorter, not taller:** −0.6 m after high and −1.1 m after extreme severity.
 - **Most crowns are not gone.** At 8 % of the trees in high severity the crown is gone, against 1 % in unburnt forest.
@@ -124,12 +125,54 @@ There is a trap here. If a 2018 height is too low by chance, the tree looks shor
 
 Both checks pass, so **shorter trees did grow faster**. In this young forest, 10 m more height means about 0.5 m less growth in 4.4 years.
 
-**Compared with published rates**
+**Compared with a growth report for the Eden forests**
 
-- Eucalypts in dry, old woodland in Western Australia grew 0.20 m per *decade* on average, and 0.50 m per decade when small [1]. Our trees grew about ten times faster.
-  That is plausible, because Eden is wetter and the control forest is young: most of it grew back after harvests in 1982 and 1998.
-- The same study also found that growth slows with size, and that a denser second scan makes growth look too large. This is why we thin both scans.
-- **We have no published rate for forest like Eden.** A [growth report for the Eden forests](https://www.dpird.nsw.gov.au/__data/assets/pdf_file/0007/389716/TP-53-An-Analysis-of-Growth-Data-from-Eucalypt-Stands-in-the-Coastal-Forests-of-the-Eden-Region.pdf) exists, but its website refused our program, so we did not read it and quote nothing from it.
+The main reference is a report of the Forestry Commission of NSW about these coastal forests: Bruskin and Horne 1990 [1]. It uses measured plots that grew back after fire or logging.
+It gives the height of a stand for each age, in four site classes (how good the ground is for growth). Classes 1 and 2 were found only in Mumbulla State Forest. So classes 3 and 4 are the right ones here.
+We took the height growth over 4.35 years from its equations. This comparison was made after our growth was known, and the rules did not fix its method.
+
+*By height.* How fast does the report's stand grow when it is as high as our trees?
+
+| Height in 2018 | Our middle tree | Report, class 3 | Report, class 4 |
+|---|---|---|---|
+| 10–15 m | +1.90 m (1.44 to 2.22) | 3.16 m | 2.52 m |
+| 15–20 m | +1.36 m (1.17 to 1.61) | 2.09 m | 1.71 m |
+| 20–25 m | +1.06 m (0.96 to 1.16) | 1.36 m | 1.15 m † |
+| 25–30 m | +0.77 m (0.65 to 0.91) | 0.88 m † | 0.77 m † |
+| 30–35 m | +0.48 m (0.40 to 0.56) | 0.55 m † | 0.50 m † |
+| 35–40 m | +0.34 m (0.22 to 0.45) | 0.31 m † | 0.30 m † |
+| above 40 m | +0.24 m (0.16 to 0.35) | 0.16 m † | 0.16 m † |
+
+† The stand would be older than the report's data (41 years). Here we only extend the curve, so this is weak evidence.
+
+![Our growth and the curves of the Eden report](tracking_reference.png)
+
+*By age.* The harvest records give the age of some unburnt stands. This is the more direct test.
+
+| Stand | Age in 2018 | Trees per run | Middle height 2018 (report, class 4 to 3) | Our growth (95 % interval) | Report, class 3 to 4 |
+|---|---|---|---|---|---|
+| A, harvested 1982 | 35 years | 531 | 24 m (22 to 25 m) | **+0.92 m** (0.77 to 1.05) | 1.10 to 1.21 m |
+| A, harvested 1998 | 20 years | 401 | 21 m (16 to 19 m) | **+1.15 m** (0.97 to 1.34) | 1.89 to 2.08 m |
+| B, harvested 1983 | 34 years | 198 | 24 m (22 to 24 m) | **+1.13 m** (1.01 to 1.25) | 1.13 to 1.25 m |
+| B, harvested 1996 | 22 years | 62 | 25 m (17 to 20 m) | **+0.80 m** (0.73 to 0.95) | 1.72 to 1.89 m |
+| A, no harvest on record | not known | 197 | 27 m | **+0.72 m** (0.55 to 0.93) | – |
+
+- **At about 35 years, our growth is close to the report:** 0.92 and 1.13 m against 1.1 to 1.2 m. The heights fit too.
+- **At about 20 years, our growth is much lower:** 0.80 and 1.15 m against 1.7 to 2.1 m.
+  A likely reason: these harvests left some older trees standing. They are tall, so we see them well, and they grow slowly.
+  If we leave out the trees that are much too tall for the age, the 1998 stand grew 1.5 m. That is still less than the report. We chose this cut after we saw the result.
+- **Short trees also grew more slowly than the report says.** In the report, a stand of 14 m is about 11 to 16 years old. Our stands are older, so our short trees are probably slow trees in the shade of taller ones.
+- **What this means for the scanner question:** inside the report's data, we found no sign that our growth is too high. This does not prove that the scanners agree.
+
+Limits of this comparison:
+
+- The report uses the mean of the 100 tallest trees per hectare. We use the middle tree of about 50 tops per hectare that the thin scan shows.
+- The report's trees are mostly silvertop ash (*Eucalyptus sieberi*). We did not check the tree species in our squares.
+- Its plots were measured from 1974 on. The climate and the harvest methods can be different now. Its plots after logging were at most 17 years old; the older ones grew back after fire.
+- The harvest record is incomplete, and a cell takes the year of its last harvest. New trees can start a few years after the harvest.
+
+A second source for the method: in dry, old woodland in Western Australia, two plane scans showed growth of only 0.20 m per *decade* [2]. That forest is not comparable with Eden.
+But the study also found that a denser second scan makes growth look too large. This is why we thin both scans.
 
 ## 6. Burnt forest
 
@@ -183,7 +226,8 @@ The class does not decide everything: after moderate fire, the trees in B kept g
 
 ## Sources
 
-1. Battison et al. 2024, *Tracking tree demography and forest dynamics at scale using remote sensing*, New Phytologist, [doi:10.1111/nph.20199](https://doi.org/10.1111/nph.20199) (42,213 trees, two plane scans 9 years apart).
+1. Bruskin and Horne 1990, [*An Analysis of Growth Data from Eucalypt Stands in the Coastal Forests of the Eden Region*](https://www.dpird.nsw.gov.au/__data/assets/pdf_file/0007/389716/TP-53-An-Analysis-of-Growth-Data-from-Eucalypt-Stands-in-the-Coastal-Forests-of-the-Eden-Region.pdf), Technical Paper 53, Forestry Commission of New South Wales. Height equations: Appendix 1, page 18. We cite the report and do not copy it here.
+2. Battison et al. 2024, *Tracking tree demography and forest dynamics at scale using remote sensing*, New Phytologist, [doi:10.1111/nph.20199](https://doi.org/10.1111/nph.20199) (42,213 trees, two plane scans 9 years apart).
 
 Scans: NSW Spatial Services (2018) and NSW Natural Resources Commission (2022), from [ELVIS](https://elevation.fsdf.org.au), Creative Commons Attribution.
 Severity: [FESM 2019–20](https://data.nsw.gov.au/data/dataset/fire-extent-and-severity-mapping-fesm-2019-20), State of NSW, Creative Commons Attribution.
@@ -199,5 +243,6 @@ After the steps in [change.md](change.md) (about 15 minutes):
 .venv/bin/python src/fire/track.py noise
 .venv/bin/python src/fire/track.py score
 .venv/bin/python src/fire/track_figures.py
+.venv/bin/python src/fire/track_compare.py
 .venv/bin/python src/fire/track_report.py
 ```

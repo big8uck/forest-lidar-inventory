@@ -75,6 +75,8 @@ So the tops became the landmarks. The program matches the pattern of the tops, p
 
 - **About 5,400 trees found again** in one run over four squares. In unburnt forest this is 37 % of the tops. Two copies of the *same* scan repeat only 41 %, so the thin scan is the limit, not the years.
 - **Unburnt trees grew 0.9 m in 4.4 years** (about 0.2 m per year). A second unburnt place gives 1.1 m.
+- **Checked against a growth report for the Eden forests** ([Bruskin and Horne 1990](https://www.dpird.nsw.gov.au/__data/assets/pdf_file/0007/389716/TP-53-An-Analysis-of-Growth-Data-from-Eucalypt-Stands-in-the-Coastal-Forests-of-the-Eden-Region.pdf)): stands of about 35 years grew 0.9 and 1.1 m here, and 1.1 to 1.2 m in the report.
+  Stands of about 20 years grew only 0.8 and 1.1 m here, against 1.7 to 2.1 m. Older trees that were left at the harvest are a likely reason.
 - **Shorter trees grew faster:** 1.9 m for trees of 10–15 m, and 0.2 m above 40 m. Two checks against a known statistical trap passed.
 - **After strong fire, the trees found again are shorter.**
 

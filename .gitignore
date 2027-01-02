@@ -28,3 +28,6 @@ logs/
 
 # Local assistant notes (not published)
 CLAUDE.md
+
+# Reports from others (cite, do not publish)
+/docs/sources/

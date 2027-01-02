@@ -299,12 +299,25 @@ That is why I count a tree as lost only if the dense 2022 scan shows nothing wit
 - **Most burnt trees are still there, but lower.** At 8 % of the trees in high severity the crown is gone, against 1 % in unburnt forest.
 - **A group can show what one tree cannot.** The typical growth is 0.9 m, and the limit for one tree is 1.0 m.
 
+**Does this fit what foresters measured?**
+
+There is a growth report for the Eden forests from 1990 [12]. It gives the height of a stand for each age. The harvest records tell me how old some of my unburnt stands are.
+
+| Stand age in 2018 | Growth in 4.4 years, my trees | Growth in the report |
+|---|---:|---:|
+| About 35 years (two stands) | 0.9 and 1.1 m | 1.1 to 1.2 m |
+| About 20 years (two stands) | 0.8 and 1.1 m | 1.7 to 2.1 m |
+
+- **The older stands fit well.**
+- **The younger stands grew more slowly than the report says.** A likely reason: the harvest left some old, tall trees. I see those best, and they grow slowly. I did not prove this.
+- Nothing here suggests that my growth is too high. But it does not prove that the two scanners agree.
+
 **What I must say with it**
 
 - Only larger canopy trees are found. The trees that I find may not be a fair sample.
 - There are no field heights and no tree numbers. "The same tree" means a top at the same place.
 - The two scanners differ. Part of the growth may come from that. The measure per 20 m cell rose by only 0.5 m in the same forest. The differences between groups are safer than the growth rate.
-- I found no published growth rate for this kind of forest that I could read. Trees in dry, old woodland in Western Australia grew only 0.2 m in ten years [12].
+- The comparison with the Eden report is not exact. The report uses the 100 tallest trees per hectare, and I use the tops that a thin scan shows. I made this comparison after I knew my result.
 
 [One tracked tree, step by step](ONE_TRACKED_TREE.md) · [Full report](../results/fire/tracking.md)
 
@@ -374,7 +387,7 @@ More questions: [25 questions and answers](QA.md).
 9. Prior and Bowman 2014, [growth of eucalypts across Australia](https://www.frontiersin.org/articles/10.3389/fpls.2014.00260/full), Table 1.
 10. [LiPheStream](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11589874/), Scientific Data 2024.
 11. Lopatin et al. 2025, [Integrating pre-harvest UAV scans to enhance harvester tree localization accuracy](https://doi.org/10.5194/isprs-annals-X-2-W2-2025-117-2025) ([open copy](https://jukuri.luke.fi/bitstreams/89dfb3a5-90f5-435d-aaa3-86c9d9ed18f5/download)). The 2–5 m range is in its introduction, where it cites Kaartinen et al. 2015.
-12. Battison et al. 2024, [Tracking tree demography and forest dynamics at scale using remote sensing](https://doi.org/10.1111/nph.20199).
+12. Bruskin and Horne 1990, [An Analysis of Growth Data from Eucalypt Stands in the Coastal Forests of the Eden Region](https://www.dpird.nsw.gov.au/__data/assets/pdf_file/0007/389716/TP-53-An-Analysis-of-Growth-Data-from-Eucalypt-Stands-in-the-Coastal-Forests-of-the-Eden-Region.pdf), Technical Paper 53, Forestry Commission of New South Wales. Height equations on page 18.
 
 My own numbers: [localisation and repeat visits](../results/localisation.md) · [synthetic changes](../results/change_detection.md) · [PTv3 test](../results/dl_final_test.md) · [real fire](../results/fire/change.md) · [the same trees](../results/fire/tracking.md).
 
